@@ -35,7 +35,11 @@ feature, new logo top-left, an "Other branches" popup, off-white background, pho
   watch, branch channels), `/leadership` (Set Man, Lead Pastor, every branch team), `/about-us`
   (Welcome · We are RCN North America), `/our-mission`, `/our-values`, `/join-a-team`
   (`/serve` redirects here).
-- **Other branches:** in the main nav, the hero, the locations section and the footer; A–Z with a
+- **Menu (2819-style):** logo + menu icon only; the icon opens a full-screen black sheet with six
+  huge lines (About · Messages · Locations · Plan your visit · Join online · Give / Events), every
+  other page as small links underneath, and the socials. A modal `<dialog>` (Escape closes, focus
+  returns to the menu button).
+- **Other branches:** in the menu, the hero, the locations section and the footer; A–Z with a
   filter. 15 verified branches today (13 from the live site + RCN Atlanta and RCN Ohio, found on
   their own YouTube channels); the ministry says ~28, so the rest are an open item.
 - **Footer:** "RCN In person / RCN Online", five link columns split by hairlines (visit · about ·
