@@ -39,7 +39,7 @@ export default async function Home() {
       {/* 1 · Hero: the headline among floating frames of real RCN gatherings (photos + live loops).
           Frames wipe open in sequence, drift at different speeds on scroll, and shift with the
           pointer. Video frames sit clear of the inverting headline letters (cheap to composite). */}
-      <HeroPointer className="relative overflow-hidden pb-14 pt-28 md:min-h-[100svh] md:pb-16 md:pt-32">
+      <HeroPointer className="relative overflow-hidden pb-14 pt-28 md:min-h-[100svh] md:pb-16 md:pt-[172px]">
         <div aria-hidden className="pointer-events-none absolute inset-0 hidden md:block">
           <HeroTile src={more.moWorshipHall.src} priority sizes="15vw" className="right-[31%] top-[13%] h-[19%] w-[14%]" k={0.22} z={-14} d={150} />
           <HeroTile src={more.moPraying.src} sizes="12vw" className="left-[-1.5%] top-[47%] h-[21%] w-[11%]" k={0.3} z={18} d={350} />
@@ -52,10 +52,7 @@ export default async function Home() {
         </div>
 
         <div className="wrap relative">
-          <p className="mono flex flex-wrap items-center gap-x-3 text-muted">
-            <span className="h-2 w-2 rounded-full bg-accent" aria-hidden /> Remnant Christian Network · North America
-          </p>
-          <h1 className="display mt-6 max-w-[14ch] text-[clamp(48px,8.4vw,140px)] leading-[0.86]">
+          <h1 className="display max-w-[14ch] text-[clamp(48px,8.4vw,140px)] leading-[0.86]">
             <Kinetic text="Striving for the rebirth of apostolic Christianity." accent={["apostolic"]} blend />
           </h1>
 
@@ -76,7 +73,7 @@ export default async function Home() {
             {latest && (
               // Desktop: sits at the right beside the headline (clear of the inverting letters, so a
               // playing video never forces the blend to recomposite). Phones: in the flow.
-              <div className="mt-12 md:absolute md:right-[var(--gutter)] md:top-[31%] md:mt-0 md:w-[30%] lg:w-[27%]">
+              <div className="mt-12 md:absolute md:right-[var(--gutter)] md:top-[27%] md:mt-0 md:w-[30%] lg:w-[27%]">
                 <div className="mb-3 flex items-baseline justify-between gap-4">
                   <p className="display text-[clamp(26px,2.4vw,36px)] text-accent">Latest message</p>
                   <PlayTrigger id={latest.id} title={latest.title} className="mono-link shrink-0">
