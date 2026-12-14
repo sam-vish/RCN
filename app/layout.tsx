@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Sora, Source_Sans_3 } from "next/font/google";
+import { Fragment_Mono, Sora, Source_Sans_3 } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
@@ -15,8 +15,16 @@ import { orgJsonLd, websiteJsonLd } from "@/lib/seo";
 // Manrope and point --font-display/--font-sans at them in globals.css.)
 const display = Sora({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["600", "700", "800"],
   variable: "--font-display-face",
+  display: "swap",
+});
+
+// Mono for small labels and "( links )", the editorial detail borrowed from 2819.
+const mono = Fragment_Mono({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-mono-face",
   display: "swap",
 });
 
@@ -47,13 +55,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#faf7f2",
+  themeColor: "#f5f3ee",
   colorScheme: "light",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${display.variable} ${text.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${display.variable} ${text.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         {/* Reveal animations only when JS runs; without it, everything is simply visible. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />

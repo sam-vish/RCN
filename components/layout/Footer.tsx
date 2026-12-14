@@ -1,102 +1,164 @@
 import Link from "next/link";
-import { footerCredit, moreNav, primaryNav, site, socials } from "@/content/site";
+import { footerCredit, site, socials } from "@/content/site";
 import { getBranch } from "@/content/branches";
 import { meetingTime, tzAbbr } from "@/lib/schedule";
 import { RcnLogo } from "./Brand";
-import { Pending, SocialIconLink } from "@/components/ui";
+import { OtherBranches } from "./OtherBranches";
+import { Pending } from "@/components/ui";
 import { NewsletterForm } from "@/components/forms/forms";
 
+const quick = [
+  { href: "/about-us", label: "About RCN" },
+  { href: "/our-mission", label: "Our Mission" },
+  { href: "/our-values", label: "Our Values" },
+  { href: "/join-a-team", label: "Join a Team" },
+  { href: "/sermons", label: "Messages" },
+  { href: "/events", label: "Events" },
+  { href: "/giving", label: "Give" },
+  { href: "https://aaobooks.com", label: "Bookstore ↗" },
+];
+const connect = [
+  { href: "/locations", label: "Find a branch" },
+  { href: "/prayer", label: "Prayer request" },
+  { href: "/testimonies", label: "Testimonies" },
+  { href: "/newsletters", label: "Newsletters" },
+  { href: "/gallery", label: "Gallery" },
+  { href: "/team", label: "Team login" },
+];
+
+function Col({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <nav aria-label={title}>
+      <p className="mono paren mb-4 text-accent-ink">{title}</p>
+      <ul className="space-y-2 text-[15px]">{children}</ul>
+    </nav>
+  );
+}
+
+const linkCls = "uppercase tracking-[0.02em] text-ink/80 transition-colors hover:text-accent-ink";
+
+/**
+ * 2819-style footer: two big ways in (in person / online), quick links with mono labels, the
+ * network's verse, and the name set huge at the bottom.
+ */
 export function Footer() {
   const hq = getBranch(site.hq.slug)!;
   return (
-    <footer className="on-night relative overflow-hidden bg-night text-on-night">
-      <div aria-hidden className="pointer-events-none absolute -left-40 top-0 h-[420px] w-[680px] rounded-full opacity-20 blur-3xl" style={{ background: "radial-gradient(closest-side,#df6526,transparent)" }} />
-      <div id="newsletter" className="wrap relative scroll-mt-24 border-b border-on-night/10 py-16 md:py-20">
-        <div className="grid gap-10 md:grid-cols-[1.2fr_1fr] md:items-end">
-          <div>
-            <p className="eyebrow mb-4">Stay close</p>
-            <p className="display text-[clamp(28px,3.6vw,50px)]">News from the network, first.</p>
-            <p className="mt-3 max-w-xl text-on-night-muted">Conferences, branch gatherings and new messages. A letter now and then, never spam.</p>
-          </div>
-          <NewsletterForm source="footer" tone="night" />
-        </div>
+    <footer className="relative overflow-hidden border-t border-ink/15">
+      {/* Two ways in */}
+      <div className="wrap grid border-b border-ink/15 md:grid-cols-2">
+        {[
+          { kicker: "RCN", big: "In person", href: "/locations", cta: "Find a branch", note: "Branches across the United States and Canada, and growing." },
+          { kicker: "RCN", big: "Online", href: "/sermons", cta: "Watch messages", note: "Over a thousand messages, free, whenever you need them." },
+        ].map((x, i) => (
+          <Link key={x.big} href={x.href} className={`group block py-12 md:py-16 ${i === 1 ? "md:border-l md:border-ink/15 md:pl-12" : "md:pr-12"}`}>
+            <span className="display block text-[clamp(26px,3vw,40px)] text-ink/90">{x.kicker}</span>
+            <span className="display block text-[clamp(52px,7vw,104px)] text-accent transition-transform duration-500 group-hover:translate-x-2">{x.big}</span>
+            <span className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
+              <span className="mono-link">{x.cta}</span>
+              <span className="text-[15px] text-muted">{x.note}</span>
+            </span>
+          </Link>
+        ))}
       </div>
 
-      <div className="wrap relative grid gap-12 py-16 md:grid-cols-12">
+      {/* Links */}
+      <div className="wrap grid gap-12 py-14 md:grid-cols-12">
         <div className="md:col-span-4">
-          <RcnLogo variant="stacked" tone="night" className="h-20 md:h-24" />
-          <p className="mt-5 max-w-sm text-[15px] text-on-night-muted">{site.intro}</p>
-          <ul className="mt-6 flex gap-1 text-on-night/85">
-            {socials.map((s) => (
-              <li key={s.name}>
-                <SocialIconLink href={s.href} icon={s.icon} label={s.name} className="hover:bg-on-night/10 hover:text-gold" />
+          <RcnLogo variant="stacked" className="h-20 md:h-24" />
+          <figure className="mt-8 max-w-sm">
+            <blockquote className="display text-[22px] leading-[1.05]">
+              Take root downward, <span className="text-accent">bear fruit upward.</span>
+            </blockquote>
+            <figcaption className="mono mt-2 text-muted">Isaiah 37:31 · the network&apos;s policy direction</figcaption>
+          </figure>
+          <div className="mt-8 max-w-sm">
+            <p className="mono paren mb-3 text-accent-ink">newsletter</p>
+            <div id="newsletter" className="scroll-mt-28">
+              <NewsletterForm source="footer" />
+            </div>
+          </div>
+        </div>
+        <div className="grid gap-10 sm:grid-cols-3 md:col-span-8">
+          <Col title="quick links">
+            {quick.map((n) => (
+              <li key={n.href}>
+                {n.href.startsWith("http") ? (
+                  <a href={n.href} target="_blank" rel="noopener noreferrer" className={linkCls}>
+                    {n.label}
+                  </a>
+                ) : (
+                  <Link href={n.href} className={linkCls}>
+                    {n.label}
+                  </Link>
+                )}
               </li>
             ))}
-          </ul>
-        </div>
-
-        <nav aria-label="Explore" className="md:col-span-2">
-          <p className="mb-4 text-[12px] font-bold uppercase tracking-[0.2em] text-gold">Explore</p>
-          <ul className="space-y-2.5 text-[15px]">
-            {[...primaryNav, { href: "/giving", label: "Give" }].map((n) => (
+          </Col>
+          <Col title="connect">
+            <li>
+              <OtherBranches className={`${linkCls} text-left`}>Other branches</OtherBranches>
+            </li>
+            {connect.map((n) => (
               <li key={n.href}>
-                <Link href={n.href} className="text-on-night/85 hover:text-white">
+                <Link href={n.href} className={linkCls}>
                   {n.label}
                 </Link>
               </li>
             ))}
-          </ul>
-        </nav>
-        <nav aria-label="More" className="md:col-span-2">
-          <p className="mb-4 text-[12px] font-bold uppercase tracking-[0.2em] text-gold">More</p>
-          <ul className="space-y-2.5 text-[15px]">
-            {moreNav.map((n) => (
-              <li key={n.href}>
-                <a href={n.href} className="text-on-night/85 hover:text-white" {...(n.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
-                  {n.label}
+          </Col>
+          <Col title="socials">
+            {socials.map((s) => (
+              <li key={s.name}>
+                <a href={s.href} target="_blank" rel="noopener noreferrer" className={linkCls}>
+                  {s.name}
                 </a>
               </li>
             ))}
-            <li>
-              <Link href="/team" className="text-on-night/60 hover:text-white">
-                Team login
-              </Link>
+            <li className="pt-3">
+              <a href={site.links.aao} target="_blank" rel="noopener noreferrer" className={linkCls}>
+                aromeosayi.org ↗
+              </a>
             </li>
-          </ul>
-        </nav>
-        <div className="md:col-span-4">
-          <p className="mb-4 text-[12px] font-bold uppercase tracking-[0.2em] text-gold">Headquarters</p>
-          <p className="font-display text-2xl font-semibold">{site.hq.name}</p>
-          <p className="mt-1 text-[15px] text-on-night-muted">{site.hq.address}</p>
-          <ul className="mt-4 space-y-1.5 text-[15px]">
-            {hq.meetings.map((m) => (
-              <li key={m.title} className="flex justify-between gap-4 border-b border-on-night/10 pb-1.5">
-                <span>{m.title}</span>
-                <span className="text-on-night/80">
-                  {meetingTime(m)} {tzAbbr(m.timezone)}
+            <li>
+              <a href={site.links.rcnGlobal} target="_blank" rel="noopener noreferrer" className={linkCls}>
+                RCN Global ↗
+              </a>
+            </li>
+          </Col>
+          <div className="sm:col-span-3">
+            <p className="mono paren mb-3 text-accent-ink">headquarters</p>
+            <div className="flex flex-wrap items-baseline gap-x-8 gap-y-2 text-[15px]">
+              <Link href={`/branches/${hq.slug}`} className="display text-[22px] hover:text-accent-ink">
+                {site.hq.name}
+              </Link>
+              <span className="text-muted">{site.hq.address}</span>
+              {hq.meetings.map((m) => (
+                <span key={m.title} className="text-ink/80">
+                  {m.title} · {meetingTime(m)} {tzAbbr(m.timezone)}
                 </span>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[14px] font-semibold">
-            <a href={site.links.aao} target="_blank" rel="noopener noreferrer" className="text-gold hover:text-white">
-              Visit aromeosayi.org ↗
-            </a>
-            <a href={site.links.rcnGlobal} target="_blank" rel="noopener noreferrer" className="text-gold hover:text-white">
-              RCN Global ↗
-            </a>
+              ))}
+            </div>
           </div>
         </div>
       </div>
 
-      <div className="wrap relative flex flex-col gap-3 border-t border-on-night/10 py-6 text-[13px] text-on-night-muted md:flex-row md:items-center md:justify-between">
-        <p>
-          © {new Date().getFullYear()} {site.legalName}. All rights reserved.
+      {/* The name, huge */}
+      <div aria-hidden className="wrap select-none overflow-hidden">
+        <p className="display translate-y-[18%] whitespace-nowrap text-[clamp(64px,17.5vw,272px)] leading-[0.8] text-ink">
+          Remnant
         </p>
-        <p className="flex flex-wrap items-center gap-3">
-          <span>{footerCredit}</span>
-          <Pending tone="night">footer credit approval from Minister Mica-El</Pending>
-        </p>
+      </div>
+      <div className="relative z-10 border-t border-ink/15 bg-bg">
+        <div className="wrap flex flex-col gap-3 py-5 text-[13px] text-muted md:flex-row md:items-center md:justify-between">
+          <p>
+            © {new Date().getFullYear()} {site.legalName}. All rights reserved.
+          </p>
+          <p className="flex flex-wrap items-center gap-3">
+            <span>{footerCredit}</span>
+            <Pending>footer credit approval from Minister Mica-El</Pending>
+          </p>
+        </div>
       </div>
     </footer>
   );

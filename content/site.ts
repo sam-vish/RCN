@@ -15,10 +15,12 @@ export const site = {
     "RCN North America is an interdenominational ministry restoring the order of the first generation of apostles — through prayer, the Word, and fellowship.",
   hq: {
     name: "Minnesota",
-    address: "4215 Fairview Avenue, Minnetonka, MN 55343",
+    address: "1115 Greenbrier St, St Paul, MN 55106",
     slug: "minnesota",
   },
   apostleChannelId: "UCh6Sn6v_mdhwWTEpNvo5A4A",
+  /** Official "Remnant Christian Network North America" channel. */
+  networkChannelId: "UC9AijjykauTJF4q61MBis5Q",
   links: {
     aao: "https://www.aromeosayi.org",
     rcnGlobal: "https://rcnglobal.org/",
@@ -44,10 +46,12 @@ export const primaryNav = [
   { href: "/locations", label: "Locations" },
   { href: "/sermons", label: "Sermons" },
   { href: "/events", label: "Events" },
-  { href: "/serve", label: "Serve" },
 ];
 
 export const moreNav = [
+  { href: "/our-mission", label: "Our Mission", blurb: "Why RCN exists" },
+  { href: "/our-values", label: "Our Values", blurb: "Seven values we live by" },
+  { href: "/join-a-team", label: "Join a Team", blurb: "Serve at your branch or on the network team" },
   { href: "/prayer", label: "Prayer", blurb: "Private requests, routed to your branch" },
   { href: "/testimonies", label: "Testimonies", blurb: "Stories of what God has done" },
   { href: "/newsletters", label: "Newsletters", blurb: "Letters and announcements" },

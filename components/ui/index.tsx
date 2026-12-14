@@ -134,8 +134,8 @@ export function SectionHead({
   return (
     <div className={`flex flex-wrap items-end justify-between gap-x-10 gap-y-5 ${className}`}>
       <div className="max-w-3xl">
-        {eyebrow && <p className="eyebrow mb-4">{eyebrow}</p>}
-        <H className="display text-[clamp(30px,3.9vw,53px)]">{title}</H>
+        {eyebrow && <p className="mono paren mb-5 text-accent-ink">{eyebrow}</p>}
+        <H className="display text-[clamp(38px,5.4vw,80px)]">{title}</H>
         {intro && <div className="mt-4 max-w-2xl text-[17px] text-muted md:text-lg">{intro}</div>}
       </div>
       {action}
@@ -162,25 +162,21 @@ export function PageHeader({
   const dark = Boolean(video || image);
   return (
     <header
-      className={`relative overflow-hidden ${dark ? "on-night flex min-h-[64svh] items-end bg-night pb-14 pt-40 text-on-night md:pb-20" : "border-b border-line pb-14 pt-36 md:pb-20 md:pt-44"}`}
+      className={`relative overflow-hidden ${dark ? "on-night flex min-h-[64svh] items-end bg-night pb-14 pt-40 text-on-night md:pb-20" : "border-b border-ink/15 pb-12 pt-32 md:pb-16 md:pt-40"}`}
     >
-      {video && <LoopVideo name={video} priority className="absolute inset-0" />}
+      {video && (
+        <div className="bw absolute inset-0">
+          <LoopVideo name={video} priority className="absolute inset-0" />
+        </div>
+      )}
       {image && !video && (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={image} alt="" aria-hidden fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
       )}
-      {dark ? (
-        <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-night/95 via-night/50 to-night/15" />
-      ) : (
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -right-40 -top-40 h-[560px] w-[760px] rounded-full opacity-[0.16] blur-3xl"
-          style={{ background: "radial-gradient(closest-side, #df6526, transparent)" }}
-        />
-      )}
+      {dark && <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-night/95 via-night/50 to-night/15" />}
       <div className="wrap relative z-10">
-        {kicker && <p className="eyebrow mb-5">{kicker}</p>}
-        <h1 className="display max-w-5xl text-[clamp(34px,5.5vw,81px)]">{title}</h1>
+        {kicker && <p className={`mono paren mb-6 ${dark ? "text-gold" : "text-accent-ink"}`}>{kicker}</p>}
+        <h1 className="display max-w-6xl text-[clamp(48px,9vw,140px)] leading-[0.86]">{title}</h1>
         {intro && <div className={`mt-6 max-w-2xl text-lg md:text-xl ${dark ? "text-on-night/85" : "text-muted"}`}>{intro}</div>}
         {children}
       </div>

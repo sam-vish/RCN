@@ -34,6 +34,16 @@ things we noticed while gathering content. Set `NEXT_PUBLIC_SHOW_PENDING=false` 
 | K | The PRD lists Minnesota leadership as "(HQ)"; the live site lists **Dr. Arome Osayi** as Minnesota Leadership. | Follows the live site. |
 | L | **Fonts.** The PRD says the live site uses a system font and asks for the AAO pairing; the live site actually uses Sora + Source Sans 3. | Uses Sora + Source Sans 3 for continuity with the current site (one-line swap back). |
 
+## V2 (Dec 2026)
+
+| # | Needed | Where it shows |
+|---|---|---|
+| M | **The other ~13 North American branches** (name, city, Pointman, address, times). 15 are verified: the 13 on rcnnorthamerica.com plus RCN Atlanta and RCN Ohio (Columbus; one stream says Cincinnati), found on their own YouTube channels. | "Other branches" popup, Locations A–Z |
+| N | Details for **RCN Atlanta** and **RCN Ohio** so they can get full branch pages. | Popup says "page coming soon" |
+| O | A **one-line description per core value**, in the ministry's words. | /our-values, About |
+| P | **Newer photos and video from the media lead** (they replace the current stills and footage one for one; see README › V2). | Every collage, mosaic and loop |
+| Q | **Minnesota (HQ) moved** to 1115 Greenbrier St, St Paul, MN 55106 per the live site (Dec 2026). Updated here; confirm. | Footer, Minnesota page, map |
+
 ## Preview-only behaviour to switch at launch
 
 - `ROUTE_TO_BRANCH_INBOXES=true` to email real branch inboxes (preview sends everything to `NETWORK_INBOX`).

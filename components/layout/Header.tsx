@@ -7,12 +7,12 @@ import { moreNav, primaryNav } from "@/content/site";
 import { RcnLogo } from "./Brand";
 import { Icon } from "@/components/ui";
 import { BranchFinder } from "@/components/map/BranchFinder";
+import { OtherBranches } from "./OtherBranches";
 
-/** Routes whose header sits over dark footage. */
+/** Routes whose header sits over dark footage (V2 home and About open on paper-white). */
 function overDark(path: string) {
-  if (path === "/") return true;
   if (/^\/branches\/[^/]+$/.test(path)) return true;
-  return ["/events", "/about-us", "/serve", "/team"].includes(path) || path.startsWith("/events/");
+  return ["/events", "/team"].includes(path) || path.startsWith("/events/");
 }
 
 export function Header() {
@@ -76,27 +76,30 @@ export function Header() {
           </Link>
 
           <nav aria-label="Primary" className="hidden lg:block">
-            <ul className="flex items-center gap-1 text-[15px] font-semibold">
+            <ul className="mono flex items-center gap-0.5 !text-[13px]">
               {primaryNav.map((n) => (
                 <li key={n.href}>
                   <Link
                     href={n.href}
                     aria-current={isActive(n.href) ? "page" : undefined}
-                    className={`relative rounded-full px-3.5 py-2 transition-colors ${dark ? "hover:bg-on-night/10" : "hover:bg-ink/5"} ${
-                      isActive(n.href) ? "after:absolute after:inset-x-3.5 after:-bottom-0.5 after:h-0.5 after:rounded after:bg-accent" : ""
+                    className={`relative rounded-full px-3 py-2 transition-colors ${dark ? "hover:bg-on-night/10" : "hover:bg-ink/5"} ${
+                      isActive(n.href) ? "text-accent-ink after:absolute after:inset-x-3 after:-bottom-0.5 after:h-px after:bg-accent" : ""
                     }`}
                   >
                     {n.label}
                   </Link>
                 </li>
               ))}
+              <li>
+                <OtherBranches className={`rounded-full px-3 py-2 uppercase transition-colors ${dark ? "hover:bg-on-night/10" : "hover:bg-ink/5"}`} />
+              </li>
               <li ref={moreRef} className="relative">
                 <button
                   type="button"
                   aria-expanded={more}
                   aria-haspopup="true"
                   onClick={() => setMore((v) => !v)}
-                  className={`inline-flex items-center gap-1 rounded-full px-3.5 py-2 ${dark ? "hover:bg-on-night/10" : "hover:bg-ink/5"}`}
+                  className={`inline-flex items-center gap-1 rounded-full px-3 py-2 uppercase ${dark ? "hover:bg-on-night/10" : "hover:bg-ink/5"}`}
                 >
                   More
                   <svg viewBox="0 0 24 24" className={`h-4 w-4 transition-transform ${more ? "rotate-180" : ""}`} aria-hidden>
@@ -104,7 +107,7 @@ export function Header() {
                   </svg>
                 </button>
                 {more && (
-                  <div className="absolute right-0 top-full mt-2 w-80 rounded-2xl border border-line bg-surface p-2 text-ink shadow-[0_24px_60px_-20px_rgba(23,20,18,0.35)]">
+                  <div className="absolute right-0 top-full mt-2 w-80 rounded-2xl border border-line bg-surface p-2 normal-case tracking-normal text-ink shadow-[0_24px_60px_-20px_rgba(23,20,18,0.35)]" style={{ fontFamily: "var(--font-sans)" }}>
                     {moreNav.map((n) => {
                       const ext = n.href.startsWith("http");
                       const C = ext ? "a" : Link;
@@ -134,7 +137,7 @@ export function Header() {
               <button
                 type="button"
                 onClick={() => finder.current?.showModal()}
-                className={`hidden h-11 items-center gap-2 rounded-full border px-4 text-[14px] font-semibold md:inline-flex ${
+                className={`hidden h-11 items-center gap-2 rounded-full border px-4 text-[14px] font-semibold xl:inline-flex ${
                   dark ? "border-on-night/30 hover:bg-on-night/10" : "border-line-strong hover:border-ink"
                 }`}
               >
@@ -169,9 +172,15 @@ export function Header() {
         <div id="mobile-menu" className="fixed inset-0 z-40 overflow-y-auto bg-bg pt-24 lg:hidden">
           <nav aria-label="Mobile" className="wrap pb-32">
             <ul className="divide-y divide-line border-y border-line">
+              <li>
+                <OtherBranches className="flex w-full items-center justify-between py-4 text-left font-display text-[27px] font-extrabold uppercase leading-none tracking-tight text-accent-ink">
+                  Other branches
+                  <span className="mono">A–Z</span>
+                </OtherBranches>
+              </li>
               {[...primaryNav, ...moreNav].map((n) => (
                 <li key={n.href}>
-                  <Link href={n.href} className="flex items-center justify-between py-4 font-display text-[27px] font-semibold leading-none">
+                  <Link href={n.href} className="flex items-center justify-between py-4 font-display text-[27px] font-extrabold uppercase leading-none tracking-tight">
                     {n.label}
                     <svg viewBox="0 0 24 24" className="h-5 w-5 text-accent" aria-hidden>
                       <path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />

@@ -74,7 +74,7 @@ const extensions: Record<string, BranchExtensions> = {
   "houston-texas": { playlistId: "PL5LRQf8qfkyvs_K6W8Lgo8Y5_kHX6Gdgw", youtubeChannelId: "UCC50R_tl9JviAnWjcX7W6uw" },
   "maryland-dmv": { playlistId: "PL5LRQf8qfkyukxQ0Hc64ImovfOBFXEspZ" },
   california: { playlistId: "PL5LRQf8qfkysm3bXQMCmDjiYjeaEH9gGQ" },
-  "dallas-texas": { playlistId: "PL5LRQf8qfkyszUVgkF_YWrg-aY-H4GIOX" },
+  "dallas-texas": { playlistId: "PL5LRQf8qfkyszUVgkF_YWrg-aY-H4GIOX", youtubeChannelId: "UCtpCeBJ46FI5JpZ2nFSSLVg" },
   tulsa: { playlistId: "PL5LRQf8qfkyvvRp44ZAXe-UdW7gVPWUc_" },
   "new-york": { playlistId: "PL5LRQf8qfkyuYjDW8vMRZFVdc_t_Uay-F" },
   minnesota: { playlistId: "PL5LRQf8qfkytdNvjX99oacrKtR49eLkSv", youtubeChannelId: "UCjDkFYAXci9ec7-4Rzh3PNw" },
@@ -130,4 +130,38 @@ export function nearbyBranches(branch: Branch, n = 3) {
 
 export function branchLabel(b: Pick<Branch, "city" | "region">) {
   return `${b.city}, ${b.region}`;
+}
+
+/**
+ * Branches that exist but aren't on rcnnorthamerica.com yet, found on their own YouTube channels
+ * (Dec 2026). Listed in the "Other branches" popup with only what's verifiable; no invented
+ * addresses or times. The ministry says there are about 28 branches in North America.
+ */
+export type ListedBranch = { name: string; city: string; region: string; slug?: string; youtube?: string; source?: string };
+
+export const unlistedBranches: ListedBranch[] = [
+  {
+    name: "RCN Atlanta",
+    city: "Atlanta",
+    region: "GA",
+    youtube: "https://www.youtube.com/channel/UCZJET_lxYdcKq8sh4KVNPrA",
+    source: "RCN Atlanta YouTube channel (monthly 7 Hours; hosted Apostle Arome Osayi and Rev. Philip Gbir)",
+  },
+  {
+    name: "RCN Ohio",
+    city: "Columbus",
+    region: "OH",
+    youtube: "https://www.youtube.com/channel/UCXMl8cWZi9K5xSDx3qG9rug",
+    source: "\"RCN Columbus Ohio\" YouTube channel (5-hour prayer stretches, 2025–26; one stream titled RCN Cincinnati Ohio)",
+  },
+];
+
+export const NA_BRANCH_ESTIMATE = 28;
+
+/** Every known North American branch, A–Z, for the "Other branches" popup. */
+export function allBranchesAZ(): ListedBranch[] {
+  return [
+    ...branches.map((b) => ({ name: b.shortName, city: b.city, region: b.region, slug: b.slug })),
+    ...unlistedBranches,
+  ].sort((a, z) => a.name.replace(/^RCN /, "").localeCompare(z.name.replace(/^RCN /, "")));
 }

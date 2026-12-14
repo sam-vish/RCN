@@ -24,6 +24,8 @@ const nextConfig: NextConfig = {
       { source: "/about", destination: "/about-us", permanent: true },
       { source: "/give", destination: "/giving", permanent: true },
       { source: "/messages", destination: "/sermons", permanent: true },
+      // V2: "Serve" became "Join a Team" (as on 2819church.org).
+      { source: "/serve", destination: "/join-a-team", permanent: true },
     ];
   },
 };

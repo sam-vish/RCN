@@ -12,6 +12,33 @@ cp .env.example .env.local   # optional for local dev
 npm run dev                  # http://localhost:3000
 ```
 
+## V2 (branch `v2`) — modelled on 2819church.org
+
+From the 8 Dec call: more eye-catching, still easy to use, keep the structure and the locations
+feature, new logo top-left, an "Other branches" popup, off-white background, photos carry the look.
+
+- **Look:** paper off-white with grain, black-and-white photography, heavy uppercase Sora,
+  Fragment Mono labels in "( parentheses )", RCN orange as the only loud colour.
+- **Scroll storytelling (home):** kinetic headline over a drifting photo/video collage (letters
+  invert over photos) → mission lighting up word by word → pinned sideways "Prayer. The Word.
+  Breaking of bread." over a photo mosaic → the **locations story** (map pinned, each branch lights
+  up as it reaches the middle of the screen) → messages as a programme list → Marching Orders →
+  leaders → Lead Pastor → big "Plan a visit / Join a team / Give" rows.
+- **Clean simple pages:** `/about-us` (Welcome · We are RCN North America), `/our-mission`,
+  `/our-values`, `/join-a-team` (`/serve` redirects here).
+- **Other branches:** in the main nav, the hero, the locations section and the footer; A–Z with a
+  filter. 15 verified branches today (13 from the live site + RCN Atlanta and RCN Ohio, found on
+  their own YouTube channels); the ministry says ~28, so the rest are an open item.
+- **Footer:** "RCN In person / RCN Online", quick links · connect · socials, Isaiah 37:31, the name
+  set huge.
+- Shared pieces live in `components/v2/` (Kinetic, ScrubText, HorizontalStatement, LocationsStory,
+  Bits) and `components/layout/OtherBranches.tsx`.
+
+**Swapping in the media lead's photos/video:** photos are listed in `content/photos.ts` (files in
+`public/images/stills/` and `public/images/gatherings/`). Replace a file, keep its name, done; they
+are shown in black and white by CSS, so colour originals are fine. Video loops: re-run
+`scripts/render-footage.sh` with the new clips.
+
 ## What's in the box
 
 | Route | What it is |

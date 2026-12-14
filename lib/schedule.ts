@@ -140,8 +140,21 @@ export function formatClock(hhmm?: string) {
   return `${h12}:${String(t.min).padStart(2, "0")} ${t.h < 12 ? "AM" : "PM"}`;
 }
 
+// Building an Intl.DateTimeFormat is expensive (noticeable on phones when a page shows a dozen
+// countdowns); reuse one per timezone + option set.
+const fmtCache = new Map<string, Intl.DateTimeFormat>();
+function fmt(tz: string, opts: Intl.DateTimeFormatOptions) {
+  const key = tz + JSON.stringify(opts);
+  let f = fmtCache.get(key);
+  if (!f) {
+    f = new Intl.DateTimeFormat("en-US", { timeZone: tz, ...opts });
+    fmtCache.set(key, f);
+  }
+  return f;
+}
+
 export function tzAbbr(tz: string, at = new Date()) {
-  const p = new Intl.DateTimeFormat("en-US", { timeZone: tz, timeZoneName: "short" }).formatToParts(at);
+  const p = fmt(tz, { timeZoneName: "short" }).formatToParts(at);
   return p.find((x) => x.type === "timeZoneName")?.value ?? "";
 }
 
@@ -166,7 +179,7 @@ export function recurrenceLabel(m: Meeting) {
 }
 
 export function formatInZone(date: Date, tz: string, opts: Intl.DateTimeFormatOptions) {
-  return new Intl.DateTimeFormat("en-US", { timeZone: tz, ...opts }).format(date);
+  return fmt(tz, opts).format(date);
 }
 
 /** ICS (RFC 5545) for one meeting, recurring where the rule allows. */
