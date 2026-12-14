@@ -7,7 +7,7 @@ things we noticed while gathering content. Set `NEXT_PUBLIC_SHOW_PENDING=false` 
 
 1. Repo + hosting access to the live rcnnorthamerica.com
 2. Photos/video of RCN NA gatherings, Boston and Orlando (the motion is cut from livestreams for now)
-3. RCN Florida logo; RCN NA logo as SVG (the mark is traced from the site's PNG)
+3. RCN Florida logo. (RCN NA logo: received and rebuilt as vectors in `brand/`; if the original design file or font (likely Gotham) exists, send it for a pixel-exact version.)
 4. Orlando weekly class **times + join links**; **ChMeetings RSVP link**
 5. 7 Hours gathering: preferred name ("7 Hour Prayer" vs "7 Hours Apostolic Gathering") **and cadence**
 6. Boston parking/transit + "what to expect" copy; leader photos for the wider team

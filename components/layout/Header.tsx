@@ -72,7 +72,7 @@ export function Header() {
         {dark && <div aria-hidden className="pointer-events-none absolute inset-0 -bottom-10 bg-gradient-to-b from-night/70 to-transparent" />}
         <div className="wrap relative flex h-[72px] items-center justify-between gap-6 md:h-20">
           <Link href="/" className="shrink-0">
-            <RcnLogo tone={dark ? "night" : "ink"} />
+            <RcnLogo tone={dark ? "night" : "ink"} priority className="h-9 md:h-10 xl:h-11" />
           </Link>
 
           <nav aria-label="Primary" className="hidden lg:block">

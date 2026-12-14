@@ -35,6 +35,7 @@ npm run dev                  # http://localhost:3000
 ```
 RCN-NA/
 ├── docs/                    # 01 client brief · 02 PRD · 03 content sources · 04 open items
+├── brand/                   # logo kit: SVG/PNG/favicons for light & dark, generator script (see brand/README.md)
 ├── app/                     # routes (see table above), server actions, OG images, sitemap
 ├── components/
 │   ├── layout/              # Header, Footer, Brand (RCN mark, logo, branch lockup), JsonLd

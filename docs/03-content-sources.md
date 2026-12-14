@@ -18,7 +18,7 @@ We decoded that payload instead of copying by hand, so the numbers match exactly
 | Mission, three instruments, core values, Lead Pastor quote, page intros | `content/words.ts` |
 | 1,000-message sermon library (title, date, duration) | `content/sermons.snapshot.json` |
 | 5 gathering photos (home page) | `public/images/gatherings/` |
-| RCN flame mark (PNG) | `public/brand/rcn-mark-white.png`, traced to SVG in `components/layout/Brand.tsx` |
+| RCN North America logo | Supplied by the ministry (Dec 2026); rebuilt as vectors, see `brand/README.md` |
 | Network socials: Instagram, Facebook, YouTube, Telegram, Rumble, Twitch | `content/site.ts` |
 
 ## 2. YouTube (public data only, never re-hosted)

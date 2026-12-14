@@ -36,7 +36,7 @@ export const orgJsonLd = {
   name: site.legalName,
   alternateName: ["RCN North America", "RCN NA"],
   url: SITE_URL,
-  logo: `${SITE_URL}/brand/icon.png`,
+  logo: `${SITE_URL}/brand/icon-512.png`,
   slogan: site.tagline,
   parentOrganization: { "@type": "Organization", name: "Remnant Christian Network", url: site.links.rcnGlobal },
   founder: { "@type": "Person", name: "Arome Osayi", url: site.links.aao },

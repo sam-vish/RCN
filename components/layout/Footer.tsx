@@ -24,7 +24,7 @@ export function Footer() {
 
       <div className="wrap relative grid gap-12 py-16 md:grid-cols-12">
         <div className="md:col-span-4">
-          <RcnLogo tone="night" />
+          <RcnLogo variant="stacked" tone="night" className="h-20 md:h-24" />
           <p className="mt-5 max-w-sm text-[15px] text-on-night-muted">{site.intro}</p>
           <ul className="mt-6 flex gap-1 text-on-night/85">
             {socials.map((s) => (

@@ -33,7 +33,14 @@ export const metadata: Metadata = {
   description: `${site.tagline} ${site.intro} Find an apostolic church near you: 13 branches across the United States and Canada.`,
   applicationName: site.name,
   formatDetection: { telephone: false },
-  icons: { icon: [{ url: "/brand/favicon-64.png", sizes: "64x64" }, { url: "/brand/icon.png", sizes: "512x512" }], apple: "/brand/apple-icon.png" },
+  icons: {
+    icon: [
+      { url: "/brand/icon.svg", type: "image/svg+xml" },
+      { url: "/brand/favicon.ico", sizes: "16x16 32x32 48x48" },
+      { url: "/brand/favicon-32.png", sizes: "32x32", type: "image/png" },
+    ],
+    apple: "/brand/apple-touch-icon.png",
+  },
   openGraph: { siteName: site.name, type: "website", locale: "en_US" },
   twitter: { card: "summary_large_image" },
   robots: process.env.VERCEL_ENV === "preview" ? { index: false, follow: false } : undefined,

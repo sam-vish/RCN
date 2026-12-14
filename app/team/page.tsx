@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { RcnMark } from "@/components/layout/Brand";
+import { RcnLogo } from "@/components/layout/Brand";
 import { authEnabled, getSession, previewLoginEnabled } from "@/lib/auth";
 import { pageMetadata } from "@/lib/seo";
 import { LoginForm } from "./LoginForm";
@@ -19,7 +19,7 @@ export default async function TeamLogin({ searchParams }: { searchParams: Promis
       <div aria-hidden className="absolute -left-40 top-20 h-[520px] w-[760px] rounded-full opacity-25 blur-3xl" style={{ background: "radial-gradient(closest-side,#df6526,transparent)" }} />
       <div className="wrap relative grid gap-12 lg:grid-cols-2 lg:items-center">
         <div>
-          <RcnMark className="h-20 w-auto text-accent" />
+          <RcnLogo variant="stacked" tone="night" className="h-24" />
           <p className="eyebrow mt-8">Team area</p>
           <h1 className="display mt-3 text-[clamp(37px,4.7vw,69px)]">For the RCN North America team.</h1>
           <p className="mt-5 max-w-md text-on-night-muted">Policies, guidelines, forms and brand assets for branch leaders and the internal team. Private and invite-only.</p>
