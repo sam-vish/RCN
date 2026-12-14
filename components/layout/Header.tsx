@@ -138,6 +138,7 @@ export function Header() {
                 type="button"
                 onClick={() => finder.current?.showModal()}
                 aria-label="Find your branch"
+        data-lenis-prevent
                 className={`hidden h-11 min-w-11 items-center justify-center gap-2 whitespace-nowrap rounded-full border px-3 text-[14px] font-semibold md:inline-flex 2xl:px-4 ${
                   dark ? "border-on-night/30 hover:bg-on-night/10" : "border-line-strong hover:border-ink"
                 }`}
@@ -170,7 +171,7 @@ export function Header() {
       </header>
 
       {menu && (
-        <div id="mobile-menu" className="fixed inset-0 z-40 overflow-y-auto bg-bg pt-24 lg:hidden">
+        <div id="mobile-menu" data-lenis-prevent className="fixed inset-0 z-40 overflow-y-auto bg-bg pt-24 lg:hidden">
           <nav aria-label="Mobile" className="wrap pb-32">
             <ul className="divide-y divide-line border-y border-line">
               <li>

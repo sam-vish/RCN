@@ -8,6 +8,7 @@ import { Footer } from "@/components/layout/Footer";
 import { JsonLd } from "@/components/layout/JsonLd";
 import { VideoModalProvider } from "@/components/motion/VideoModal";
 import { RevealObserver } from "@/components/motion/Reveal";
+import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { SITE_URL, site } from "@/content/site";
 import { orgJsonLd, websiteJsonLd } from "@/lib/seo";
 
@@ -73,6 +74,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <Footer />
         </VideoModalProvider>
         <RevealObserver />
+        <SmoothScroll />
         {process.env.VERCEL && <Analytics />}
       </body>
     </html>

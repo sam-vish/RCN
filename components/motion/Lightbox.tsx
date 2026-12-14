@@ -38,6 +38,7 @@ export function Lightbox({ items }: { items: { src: string; alt: string }[] }) {
         onClose={() => setI(null)}
         onClick={(e) => e.target === dialog.current && dialog.current?.close()}
         aria-label="Photo viewer"
+        data-lenis-prevent
         className="m-0 h-full max-h-none w-full max-w-none bg-night/95 p-0 text-on-night backdrop:bg-night/80"
       >
         {i != null && (

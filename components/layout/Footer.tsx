@@ -7,33 +7,65 @@ import { OtherBranches } from "./OtherBranches";
 import { Pending } from "@/components/ui";
 import { NewsletterForm } from "@/components/forms/forms";
 
-const quick = [
-  { href: "/visit", label: "Plan your visit" },
-  { href: "/online", label: "Join online" },
-  { href: "/about-us", label: "About RCN" },
-  { href: "/leadership", label: "Leadership" },
-  { href: "/our-mission", label: "Our Mission" },
-  { href: "/our-values", label: "Our Values" },
-  { href: "/join-a-team", label: "Join a Team" },
-  { href: "/sermons", label: "Messages" },
-  { href: "/events", label: "Events" },
-  { href: "/giving", label: "Give" },
-  { href: "https://aaobooks.com", label: "Bookstore ↗" },
+type L = { href: string; label: string };
+const columns: { title: string; links: L[]; branches?: boolean }[] = [
+  {
+    title: "visit",
+    branches: true,
+    links: [
+      { href: "/visit", label: "Plan your visit" },
+      { href: "/locations", label: "Find a branch" },
+      { href: "/events", label: "Events" },
+    ],
+  },
+  {
+    title: "about",
+    links: [
+      { href: "/about-us", label: "About RCN" },
+      { href: "/our-mission", label: "Our Mission" },
+      { href: "/our-values", label: "Our Values" },
+      { href: "/leadership", label: "Leadership" },
+      { href: "/testimonies", label: "Testimonies" },
+    ],
+  },
+  {
+    title: "get involved",
+    links: [
+      { href: "/join-a-team", label: "Join a Team" },
+      { href: "/prayer", label: "Prayer request" },
+      { href: "/giving", label: "Give" },
+      { href: "/team", label: "Team login" },
+    ],
+  },
+  {
+    title: "watch & read",
+    links: [
+      { href: "/online", label: "Join online" },
+      { href: "/sermons", label: "Messages" },
+      { href: "/newsletters", label: "Newsletters" },
+      { href: "/gallery", label: "Gallery" },
+      { href: "https://aaobooks.com", label: "Bookstore ↗" },
+    ],
+  },
 ];
-const connect = [
-  { href: "/locations", label: "Find a branch" },
-  { href: "/prayer", label: "Prayer request" },
-  { href: "/testimonies", label: "Testimonies" },
-  { href: "/newsletters", label: "Newsletters" },
-  { href: "/gallery", label: "Gallery" },
-  { href: "/team", label: "Team login" },
-];
+
+function FLink({ href, label }: L) {
+  return href.startsWith("http") ? (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={linkCls}>
+      {label}
+    </a>
+  ) : (
+    <Link href={href} className={linkCls}>
+      {label}
+    </Link>
+  );
+}
 
 function Col({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <nav aria-label={title}>
-      <p className="mono paren mb-4 text-accent-ink">{title}</p>
-      <ul className="space-y-2 text-[15px]">{children}</ul>
+    <nav aria-label={title} className="border-ink/15 py-8 sm:border-l sm:px-6 sm:py-0 lg:px-7">
+      <p className="mono paren mb-5 text-accent-ink">{title}</p>
+      <ul className="space-y-2.5 text-[15px]">{children}</ul>
     </nav>
   );
 }
@@ -41,8 +73,8 @@ function Col({ title, children }: { title: string; children: React.ReactNode }) 
 const linkCls = "uppercase tracking-[0.02em] text-ink/80 transition-colors hover:text-accent-ink";
 
 /**
- * 2819-style footer: two big ways in (in person / online), quick links with mono labels, the
- * network's verse, and the name set huge at the bottom.
+ * Two big ways in (in person / online), then every page in labelled columns split by hairlines,
+ * headquarters and the newsletter, and the name set huge at the bottom.
  */
 export function Footer() {
   const hq = getBranch(site.hq.slug)!;
@@ -65,83 +97,66 @@ export function Footer() {
         ))}
       </div>
 
-      {/* Links */}
-      <div className="wrap grid gap-12 py-14 md:grid-cols-12">
-        <div className="md:col-span-4">
+      {/* Links: one column per job, separated by hairlines (as on a printed programme) */}
+      <div className="wrap grid border-b border-ink/15 py-14 sm:grid-cols-2 sm:gap-y-12 md:py-16 lg:grid-cols-[1.4fr_repeat(5,1fr)]">
+        <div className="pb-8 sm:col-span-2 sm:pr-8 lg:col-span-1 lg:pb-0">
           <RcnLogo variant="stacked" className="h-20 md:h-24" />
-          <figure className="mt-8 max-w-sm">
+          <figure className="mt-8 max-w-xs">
             <blockquote className="display text-[22px] leading-[1.05]">
               Take root downward, <span className="text-accent">bear fruit upward.</span>
             </blockquote>
             <figcaption className="mono mt-2 text-muted">Isaiah 37:31 · the network&apos;s policy direction</figcaption>
           </figure>
-          <div className="mt-8 max-w-sm">
-            <p className="mono paren mb-3 text-accent-ink">newsletter</p>
-            <div id="newsletter" className="scroll-mt-28">
-              <NewsletterForm source="footer" />
-            </div>
-          </div>
         </div>
-        <div className="grid gap-10 sm:grid-cols-3 md:col-span-8">
-          <Col title="quick links">
-            {quick.map((n) => (
+        {columns.map((c) => (
+          <Col key={c.title} title={c.title}>
+            {c.links.map((n) => (
               <li key={n.href}>
-                {n.href.startsWith("http") ? (
-                  <a href={n.href} target="_blank" rel="noopener noreferrer" className={linkCls}>
-                    {n.label}
-                  </a>
-                ) : (
-                  <Link href={n.href} className={linkCls}>
-                    {n.label}
-                  </Link>
-                )}
+                <FLink {...n} />
               </li>
             ))}
+            {c.branches && (
+              <li>
+                <OtherBranches className={`${linkCls} text-left`}>Other branches</OtherBranches>
+              </li>
+            )}
           </Col>
-          <Col title="connect">
-            <li>
-              <OtherBranches className={`${linkCls} text-left`}>Other branches</OtherBranches>
+        ))}
+        <Col title="follow">
+          {socials.map((s) => (
+            <li key={s.name}>
+              <FLink href={s.href} label={s.name} />
             </li>
-            {connect.map((n) => (
-              <li key={n.href}>
-                <Link href={n.href} className={linkCls}>
-                  {n.label}
-                </Link>
+          ))}
+          <li className="pt-3">
+            <FLink href={site.links.aao} label="aromeosayi.org ↗" />
+          </li>
+          <li>
+            <FLink href={site.links.rcnGlobal} label="RCN Global ↗" />
+          </li>
+        </Col>
+      </div>
+
+      {/* Headquarters + newsletter */}
+      <div className="wrap grid gap-10 border-b border-ink/15 py-10 md:grid-cols-2">
+        <div>
+          <p className="mono paren mb-3 text-accent-ink">headquarters</p>
+          <Link href={`/branches/${hq.slug}`} className="display text-[clamp(26px,2.6vw,36px)] hover:text-accent-ink">
+            {site.hq.name}
+          </Link>
+          <p className="mt-2 text-[15px] text-muted">{site.hq.address}</p>
+          <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-[15px] text-ink/80">
+            {hq.meetings.map((m) => (
+              <li key={m.title}>
+                {m.title} · {meetingTime(m)} {tzAbbr(m.timezone)}
               </li>
             ))}
-          </Col>
-          <Col title="socials">
-            {socials.map((s) => (
-              <li key={s.name}>
-                <a href={s.href} target="_blank" rel="noopener noreferrer" className={linkCls}>
-                  {s.name}
-                </a>
-              </li>
-            ))}
-            <li className="pt-3">
-              <a href={site.links.aao} target="_blank" rel="noopener noreferrer" className={linkCls}>
-                aromeosayi.org ↗
-              </a>
-            </li>
-            <li>
-              <a href={site.links.rcnGlobal} target="_blank" rel="noopener noreferrer" className={linkCls}>
-                RCN Global ↗
-              </a>
-            </li>
-          </Col>
-          <div className="sm:col-span-3">
-            <p className="mono paren mb-3 text-accent-ink">headquarters</p>
-            <div className="flex flex-wrap items-baseline gap-x-8 gap-y-2 text-[15px]">
-              <Link href={`/branches/${hq.slug}`} className="display text-[22px] hover:text-accent-ink">
-                {site.hq.name}
-              </Link>
-              <span className="text-muted">{site.hq.address}</span>
-              {hq.meetings.map((m) => (
-                <span key={m.title} className="text-ink/80">
-                  {m.title} · {meetingTime(m)} {tzAbbr(m.timezone)}
-                </span>
-              ))}
-            </div>
+          </ul>
+        </div>
+        <div className="md:border-l md:border-ink/15 md:pl-10">
+          <p className="mono paren mb-3 text-accent-ink">newsletter</p>
+          <div id="newsletter" className="max-w-md scroll-mt-28">
+            <NewsletterForm source="footer" />
           </div>
         </div>
       </div>

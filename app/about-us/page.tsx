@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { NetworkMap } from "@/components/map/NetworkMap";
-import { HorizontalStatement } from "@/components/v2/HorizontalStatement";
+import { ExpandingReel } from "@/components/v2/ExpandingReel";
 import { Opener, PhotoStrip, Rows, Split } from "@/components/v2/Bits";
 import { branches } from "@/content/branches";
 import { coreValues, instruments, mission, networkLeaders, setMan } from "@/content/words";
@@ -41,12 +41,13 @@ export default function AboutPage() {
         <PhotoStrip items={[photos.worshipNight, photos.apostleBoston, photos.choir, photos.bostonPrayer]} />
       </div>
 
-      <div className="mt-20 md:mt-28">
-        <HorizontalStatement
-          phrases={["Towards the rebirth", "of apostolic", "Christianity."]}
-          mosaic={[photos.ballroom, photos.singer, photos.hall, photos.listening, photos.orlandoLights, photos.celebration, photos.yahweh, photos.prayerMinistry, photos.bostonCrowd, photos.worship, photos.stageTeam, photos.choir]}
-          height={300}
-        />
+      <div className="mt-16 md:mt-24">
+        <ExpandingReel video="conference" label="Towards the rebirth of apostolic Christianity">
+          <p className="mono paren mb-5 text-white/80">our vision</p>
+          <p className="display max-w-[16ch] text-[clamp(44px,8vw,128px)] leading-[0.86]">
+            Towards the rebirth of <span className="text-accent">apostolic</span> Christianity.
+          </p>
+        </ExpandingReel>
       </div>
 
       <Split

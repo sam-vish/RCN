@@ -122,7 +122,7 @@ export function MapView({
   return (
     <div className={`${/\babsolute\b/.test(className) ? "" : "relative "}overflow-hidden bg-surface-alt ${className}`}>
       {/* Inline position: maplibre-gl.css sets .maplibregl-map { position: relative }, which would collapse it. */}
-      <div ref={el} style={{ position: "absolute", inset: 0 }} />
+      <div ref={el} style={{ position: "absolute", inset: 0 }} data-lenis-prevent={interactive || undefined} />
       {!ready && (
         <div className="absolute inset-0 grid place-items-center text-[14px] text-muted">
           {failed ? "The map couldn't load here. Use the address and directions links instead." : "Loading map…"}

@@ -82,4 +82,24 @@ if [[ $MODE == loops || $MODE == all ]]; then
   build_reel worship 1600 900 "mo_7780 1.5 4.2 1600 900 200 140"
   encode worship 23 33
 fi
+# V3: the instrument cards and the small hero frame. Sources: Marching Orders 2026 (mo: logos top-left,
+# so crops start at y>=170), the RCN NA Meet and Greet (mg: logo top-right, so crops stay left of
+# x=1600 and below y=120) and the Apostle's arrival in the USA (arr: no logos).
+if [[ $MODE == v3 || $MODE == all ]]; then
+  build_reel prayer 1600 900 \
+    "pr_woman 0.3 3.4 1600 900 300 170" \
+    "pr_hands 0.5 3.4 1600 900 160 170" \
+    "pr_lay 0.5 3.4 1600 900 0 120"
+  encode prayer 25 35
+  build_reel fellowship 1600 900 \
+    "fw_hug 2.6 3.0 1600 900 160 90" \
+    "fw_group 0.5 3.4 1600 900 160 90" \
+    "fw_flags 0.5 3.4 1600 900 160 90"
+  encode fellowship 27 37
+  build_reel band 1280 720 \
+    "bd_keys 0.3 3.2 1600 900 320 170" \
+    "bd_sax 3.0 3.2 1600 900 320 170" \
+    "bd_drums 0.3 3.2 1600 900 200 170"
+  encode band 25 35
+fi
 ls -la "$OUT"

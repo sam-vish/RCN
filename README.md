@@ -19,11 +19,17 @@ feature, new logo top-left, an "Other branches" popup, off-white background, pho
 
 - **Look:** paper off-white with grain, black-and-white photography, heavy uppercase Sora,
   Fragment Mono labels in "( parentheses )", RCN orange as the only loud colour.
-- **Home is the front door, not the whole house:** kinetic headline over a drifting photo collage
-  (letters invert over photos) with the **latest message playing silently** beside it (YouTube,
-  muted, starts after the page loads, opens with sound on click) → mission lighting up word by
-  word → pinned sideways "Prayer. The Word. Breaking of bread." over a photo mosaic → the
-  **locations story** (map pinned, each branch lights up as it reaches the middle of the screen).
+- **Home is the front door, not the whole house:** kinetic headline among floating frames of
+  real RCN gatherings (photos plus live loops) that wipe open in sequence, drift at different
+  speeds on scroll and shift with the pointer; a slowly turning seal; the **latest message playing
+  silently** beside it (YouTube, muted, starts after the page loads, opens with sound on click) →
+  the footage opens from a window to full bleed ("One family. Many cities.") → mission lighting up
+  word by word → **a deck of full-screen cards** (Prayer · The Word · Breaking of bread), each
+  sliding over the last while the one beneath settles back → two rows of photos drifting in
+  opposite directions → the **locations story** (map pinned, each branch lights up as it reaches
+  the middle of the screen).
+- **Smooth scrolling:** Lenis (mouse and trackpad only; native on touch and for reduced motion).
+  Dialogs, the mobile menu and interactive maps scroll natively (`data-lenis-prevent`).
 - **Multi-page:** `/visit` (Plan your visit: in person or online, choose your branch, what to
   expect, FAQ), `/online` (latest message, online prayer gatherings across the branches, where to
   watch, branch channels), `/leadership` (Set Man, Lead Pastor, every branch team), `/about-us`
@@ -32,15 +38,24 @@ feature, new logo top-left, an "Other branches" popup, off-white background, pho
 - **Other branches:** in the main nav, the hero, the locations section and the footer; A–Z with a
   filter. 15 verified branches today (13 from the live site + RCN Atlanta and RCN Ohio, found on
   their own YouTube channels); the ministry says ~28, so the rest are an open item.
-- **Footer:** "RCN In person / RCN Online", quick links · connect · socials, Isaiah 37:31, the name
-  set huge.
-- Shared pieces live in `components/v2/` (Kinetic, ScrubText, HorizontalStatement, LocationsStory,
-  Bits) and `components/layout/OtherBranches.tsx`.
+- **Footer:** "RCN In person / RCN Online", five link columns split by hairlines (visit · about ·
+  get involved · watch & read · follow), headquarters and newsletter, the name set huge.
+- Shared pieces live in `components/v2/` (Kinetic, ScrubText, HeroMotion, ExpandingReel,
+  StackCards, FilmStrip, LocationsStory, Bits) and `components/layout/OtherBranches.tsx`.
 
 **Swapping in the media lead's photos/video:** photos are listed in `content/photos.ts` (files in
 `public/images/stills/` and `public/images/gatherings/`). Replace a file, keep its name, done; they
 are shown in black and white by CSS, so colour originals are fine. Video loops: re-run
 `scripts/render-footage.sh` with the new clips.
+
+**Footage:** until the media lead's files arrive, every photo and loop comes from RCN's own YouTube
+channels (North America, Dallas, Houston, Atlanta, Minnesota, Orlando). Never stock photos of other
+churches. `scripts/harvest/harvest.sh <videoId> <n>` samples frames, `crop-stills.py` crops
+them clear of channel logos, lyrics and captions into `public/images/stills/v3/`, and
+`clip.sh` cuts source clips into `footage/` for `render-footage.sh v3` (prayer, fellowship,
+band). Needs `yt-dlp[default]` + Node (`--js-runtimes node`) and ffmpeg. Skipped on purpose:
+frames showing another church's venue branding, burned-in testimony captions, and the giving
+slide with account details.
 
 ## What's in the box
 

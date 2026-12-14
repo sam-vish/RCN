@@ -126,6 +126,7 @@ body {
 
 /* Black-and-white photography; colour comes back on hover where it helps. */
 .bw { filter: grayscale(1) contrast(1.12) brightness(0.97); transition: filter 700ms var(--ease); }
+.bw-media img, .bw-media video { filter: grayscale(1) contrast(1.12) brightness(0.97); }
 .bw-hover:hover .bw, .bw-hover:focus-visible .bw { filter: grayscale(0) contrast(1.02); }
 
 /* Thin accent rules, as on printed programmes. */
@@ -147,6 +148,49 @@ body {
 
 /* Floating photo tiles in the hero collage drift gently with scroll. */
 .drift { transform: translate3d(0, calc(var(--sy, 0) * var(--k, 0.1) * -1px), 0); will-change: transform; }
+
+/* Stacking cards: each card settles back (scale + dim) as the next one slides over it.
+   --p is the section's pinned progress; --i the card index; --n the card count. */
+:root { --header-h: 72px; }
+@media (min-width: 768px) { :root { --header-h: 80px; } }
+.stack-inner {
+  --c: clamp(0, calc(var(--p, 0) * (var(--n) - 1) - var(--i)), 1);
+  transform: scale(calc(1 - 0.05 * var(--c)));
+  transform-origin: 50% 0;
+  will-change: transform;
+}
+.stack-inner::after { content: ""; position: absolute; inset: 0; background: #000; opacity: calc(var(--c) * 0.6); pointer-events: none; z-index: 20; }
+.stack-media {
+  --e: clamp(0, calc(var(--p, 0) * (var(--n) - 1) - var(--i) + 1), 1);
+  transform: scale(calc(1.14 - 0.14 * var(--e)));
+  will-change: transform;
+}
+
+/* Hero tiles: each frame wipes open from the bottom, staggered by --d, then drifts with scroll
+   (outer .drift) and with the pointer (--mx/--my set on the hero, depth --z). */
+.tile-in { animation: tile-in 1300ms var(--ease) both; animation-delay: var(--d, 0ms); }
+@keyframes tile-in { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+.tile-in > * { animation: tile-zoom 1800ms var(--ease) both; animation-delay: var(--d, 0ms); }
+@keyframes tile-zoom { from { transform: scale(1.25); } to { transform: scale(1); } }
+.parallax { transform: translate3d(calc(var(--mx, 0) * var(--z, 10) * 1px), calc(var(--my, 0) * var(--z, 10) * 1px), 0); transition: transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+
+/* Rotating seal: text on a circle, turning slowly. */
+.spin-slow { animation: spin 28s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Expanding reel: the frame opens from an inset window to full bleed as --p runs 0→1. */
+.reel-frame {
+  --q: clamp(0, calc(var(--p, 0) * 1.6), 1);
+  clip-path: inset(calc((1 - var(--q)) * 18%) calc((1 - var(--q)) * 22%) round calc((1 - var(--q)) * 32px));
+  will-change: clip-path;
+}
+.reel-frame .reel-zoom { transform: scale(calc(1.2 - 0.2 * var(--q))); will-change: transform; }
+.reel-words { opacity: clamp(0, calc((var(--p, 0) - 0.45) * 4), 1); transform: translateY(calc((1 - clamp(0, calc((var(--p, 0) - 0.45) * 4), 1)) * 40px)); }
+
+/* Two-row film strip moving in opposite directions. */
+.film-track { animation: ticker var(--dur, 60s) linear infinite; }
+.film-track.rev { animation-direction: reverse; }
+.film:hover .film-track { animation-play-state: paused; }
 
 .eyebrow {
   font-size: 12px;
@@ -222,7 +266,9 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pin-pulse, .ticker-track, .live-dot, .rise, .kinetic .ch { animation: none !important; }
+  .pin-pulse, .ticker-track, .live-dot, .rise, .kinetic .ch, .tile-in, .tile-in > *, .spin-slow, .film-track { animation: none !important; }
+  .parallax, .stack-inner, .stack-media { transform: none !important; }
+  .reel-frame { clip-path: none !important; }
   .drift { transform: none; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
   .arc { stroke-dashoffset: 0; animation: none !important; }
