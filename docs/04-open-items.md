@@ -42,6 +42,7 @@ things we noticed while gathering content. Set `NEXT_PUBLIC_SHOW_PENDING=false` 
 | N | Details for **RCN Atlanta** and **RCN Ohio** so they can get full branch pages. | Popup says "page coming soon" |
 | O | A **one-line description per core value**, in the ministry's words. | /our-values, About |
 | P | **Newer photos and video from the media lead** (they replace the current stills and footage one for one; see README › V2). | Every collage, mosaic and loop |
+| R | The **Plan your visit FAQ** (/visit) is a draft written from what's already true of RCN. Team to review and add to. | /visit |
 | Q | **Minnesota (HQ) moved** to 1115 Greenbrier St, St Paul, MN 55106 per the live site (Dec 2026). Updated here; confirm. | Footer, Minnesota page, map |
 
 ## Preview-only behaviour to switch at launch

@@ -1,8 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Icon } from "@/components/ui";
 import { NetworkMap } from "@/components/map/NetworkMap";
-import { QuoteBand } from "@/components/home/QuoteBand";
 import { HorizontalStatement } from "@/components/v2/HorizontalStatement";
 import { Opener, PhotoStrip, Rows, Split } from "@/components/v2/Bits";
 import { branches } from "@/content/branches";
@@ -20,7 +18,7 @@ export const metadata = pageMetadata({
 });
 
 export default function AboutPage() {
-  const leaders = branches.flatMap((b) => b.leaders.map((l) => ({ ...l, branch: b })));
+  const leaders = branches.flatMap((b) => b.leaders.filter((l) => /point/i.test(l.title) && l.photo).map((l) => ({ ...l, branch: b })));
   return (
     <>
       <Opener
@@ -36,7 +34,6 @@ export default function AboutPage() {
           { href: "#mission", label: "Our mission" },
           { href: "#values", label: "Our values" },
           { href: "#leaders", label: "Our leaders" },
-          { href: "#set-man", label: "Our Set Man" },
           { href: "#global", label: "RCN Global" },
         ]}
       />
@@ -90,74 +87,25 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <QuoteBand />
-
-      <section id="leaders" aria-labelledby="lead-h" className="scroll-mt-28 py-20 md:py-28">
-        <div className="wrap">
-          <h2 id="lead-h" className="display mb-12 text-[clamp(44px,6.4vw,96px)]">
-            Our <span className="text-accent">leaders</span>
-          </h2>
-          <div className="grid gap-6 md:grid-cols-2">
-            {networkLeaders.map((l) => (
-              <div key={l.name} className="bw-hover grid grid-cols-[140px_1fr] items-end gap-6 border-t border-ink/20 pt-6 sm:grid-cols-[200px_1fr]">
-                <div className="relative aspect-[4/5] overflow-hidden bg-surface-alt">
-                  <Image src={l.photo} alt={l.name} fill sizes="200px" className="bw object-cover object-top" />
-                </div>
-                <div>
-                  <p className="display text-[clamp(28px,3vw,44px)]">{l.name}</p>
-                  <p className="mono mt-3 text-muted">{l.title}</p>
-                </div>
+      <section id="leaders" aria-labelledby="lead-h" className="scroll-mt-28 border-t border-ink/15 py-20 md:py-28">
+        <div className="wrap grid items-end gap-10 md:grid-cols-[1fr_1.2fr]">
+          <div>
+            <h2 id="lead-h" className="display text-[clamp(44px,6.4vw,96px)]">
+              Our <span className="text-accent">leaders</span>
+            </h2>
+            <p className="mt-5 max-w-md text-muted">
+              {setMan.name}, Set Man of Remnant Christian Network; {networkLeaders[1].name}, Lead Pastor of RCN North America; and the Pointmen of every branch.
+            </p>
+            <Link href="/leadership" className="mono-link mt-8 inline-block">
+              Meet the leaders
+            </Link>
+          </div>
+          <div className="grid grid-cols-3 gap-2">
+            {[networkLeaders[0].photo, networkLeaders[1].photo, ...leaders.slice(0, 1).map((l) => l.photo!)].map((src, i) => (
+              <div key={src + i} className="relative aspect-[4/5] overflow-hidden bg-surface-alt">
+                <Image src={src} alt="" fill sizes="20vw" className="bw object-cover object-top" />
               </div>
             ))}
-          </div>
-          <ul className="mt-12 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-5">
-            {leaders.map((l) => (
-              <li key={l.name + l.branch.slug}>
-                <Link href={`/branches/${l.branch.slug}`} className="bw-hover group block">
-                  <div className="relative aspect-[4/5] overflow-hidden bg-surface-alt">
-                    {l.photo && <Image src={l.photo} alt={l.name} fill sizes="(min-width: 1024px) 18vw, 45vw" className="bw object-cover object-top" />}
-                  </div>
-                  <p className="mt-3 font-semibold leading-tight group-hover:text-accent-ink">{l.name}</p>
-                  <p className="mono mt-1 text-muted">{l.title}</p>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section id="set-man" aria-labelledby="setman-h" className="scroll-mt-28 border-t border-ink/15 py-20 md:py-28">
-        <div className="wrap grid items-center gap-12 lg:grid-cols-[1fr_1.2fr]">
-          <div className="relative aspect-[4/5] overflow-hidden">
-            <Image src="/images/gatherings/white-suit.jpg" alt="Apostle Arome Osayi ministering" fill sizes="(min-width: 1024px) 40vw, 92vw" className="bw object-cover" />
-          </div>
-          <div>
-            <p className="mono paren mb-5 text-accent-ink">our set man</p>
-            <h2 id="setman-h" className="display text-[clamp(44px,6vw,92px)]">
-              {setMan.name}
-            </h2>
-            <p className="mono mt-4 text-muted">{setMan.role}</p>
-            <p className="display mt-10 text-[clamp(24px,2.6vw,36px)] text-accent">{setMan.line}</p>
-            <ul className="mt-6 space-y-2.5">
-              {setMan.facts.map((f) => (
-                <li key={f} className="flex gap-3">
-                  <Icon name="check" className="mt-1 h-5 w-5 shrink-0 text-accent-ink" /> {f}
-                </li>
-              ))}
-            </ul>
-            <blockquote className="mt-8 border-l-2 border-accent pl-5 text-[17px] italic text-ink/80">
-              {setMan.isaiah}
-              <span className="mono mt-2 block not-italic text-muted">Isaiah 37:31 (KJV)</span>
-            </blockquote>
-            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3">
-              <a href={site.links.aao} target="_blank" rel="noopener noreferrer" className="mono-link">
-                aromeosayi.org
-              </a>
-              <a href={site.links.youtube} target="_blank" rel="noopener noreferrer" className="mono-link">
-                Messages on YouTube
-              </a>
-            </div>
-            <p className="mono mt-6 text-muted">Photo: aromeosayi.org</p>
           </div>
         </div>
       </section>

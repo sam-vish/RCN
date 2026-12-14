@@ -72,7 +72,7 @@ export function Header() {
         {dark && <div aria-hidden className="pointer-events-none absolute inset-0 -bottom-10 bg-gradient-to-b from-night/70 to-transparent" />}
         <div className="wrap relative flex h-[72px] items-center justify-between gap-6 md:h-20">
           <Link href="/" className="shrink-0">
-            <RcnLogo tone={dark ? "night" : "ink"} priority className="h-9 md:h-10 xl:h-11" />
+            <RcnLogo tone={dark ? "night" : "ink"} priority className="h-9 2xl:h-11" />
           </Link>
 
           <nav aria-label="Primary" className="hidden lg:block">
@@ -82,7 +82,7 @@ export function Header() {
                   <Link
                     href={n.href}
                     aria-current={isActive(n.href) ? "page" : undefined}
-                    className={`relative rounded-full px-3 py-2 transition-colors ${dark ? "hover:bg-on-night/10" : "hover:bg-ink/5"} ${
+                    className={`relative whitespace-nowrap rounded-full px-2.5 py-2 transition-colors ${dark ? "hover:bg-on-night/10" : "hover:bg-ink/5"} ${
                       isActive(n.href) ? "text-accent-ink after:absolute after:inset-x-3 after:-bottom-0.5 after:h-px after:bg-accent" : ""
                     }`}
                   >
@@ -91,7 +91,7 @@ export function Header() {
                 </li>
               ))}
               <li>
-                <OtherBranches className={`rounded-full px-3 py-2 uppercase transition-colors ${dark ? "hover:bg-on-night/10" : "hover:bg-ink/5"}`} />
+                <OtherBranches className={`whitespace-nowrap rounded-full px-2.5 py-2 uppercase transition-colors ${dark ? "hover:bg-on-night/10" : "hover:bg-ink/5"}`} />
               </li>
               <li ref={moreRef} className="relative">
                 <button
@@ -137,12 +137,13 @@ export function Header() {
               <button
                 type="button"
                 onClick={() => finder.current?.showModal()}
-                className={`hidden h-11 items-center gap-2 rounded-full border px-4 text-[14px] font-semibold xl:inline-flex ${
+                aria-label="Find your branch"
+                className={`hidden h-11 min-w-11 items-center justify-center gap-2 whitespace-nowrap rounded-full border px-3 text-[14px] font-semibold md:inline-flex 2xl:px-4 ${
                   dark ? "border-on-night/30 hover:bg-on-night/10" : "border-line-strong hover:border-ink"
                 }`}
               >
                 <Icon name="search" className="h-4 w-4" />
-                Find your branch
+                <span className="hidden 2xl:inline">Find your branch</span>
               </button>
             )}
             <Link href="/giving" className="btn-accent inline-flex h-11 items-center rounded-full px-5 text-[15px] font-semibold">

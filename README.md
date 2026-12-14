@@ -19,13 +19,16 @@ feature, new logo top-left, an "Other branches" popup, off-white background, pho
 
 - **Look:** paper off-white with grain, black-and-white photography, heavy uppercase Sora,
   Fragment Mono labels in "( parentheses )", RCN orange as the only loud colour.
-- **Scroll storytelling (home):** kinetic headline over a drifting photo/video collage (letters
-  invert over photos) → mission lighting up word by word → pinned sideways "Prayer. The Word.
-  Breaking of bread." over a photo mosaic → the **locations story** (map pinned, each branch lights
-  up as it reaches the middle of the screen) → messages as a programme list → Marching Orders →
-  leaders → Lead Pastor → big "Plan a visit / Join a team / Give" rows.
-- **Clean simple pages:** `/about-us` (Welcome · We are RCN North America), `/our-mission`,
-  `/our-values`, `/join-a-team` (`/serve` redirects here).
+- **Home is the front door, not the whole house:** kinetic headline over a drifting photo collage
+  (letters invert over photos) with the **latest message playing silently** beside it (YouTube,
+  muted, starts after the page loads, opens with sound on click) → mission lighting up word by
+  word → pinned sideways "Prayer. The Word. Breaking of bread." over a photo mosaic → the
+  **locations story** (map pinned, each branch lights up as it reaches the middle of the screen).
+- **Multi-page:** `/visit` (Plan your visit: in person or online, choose your branch, what to
+  expect, FAQ), `/online` (latest message, online prayer gatherings across the branches, where to
+  watch, branch channels), `/leadership` (Set Man, Lead Pastor, every branch team), `/about-us`
+  (Welcome · We are RCN North America), `/our-mission`, `/our-values`, `/join-a-team`
+  (`/serve` redirects here).
 - **Other branches:** in the main nav, the hero, the locations section and the footer; A–Z with a
   filter. 15 verified branches today (13 from the live site + RCN Atlanta and RCN Ohio, found on
   their own YouTube channels); the ministry says ~28, so the rest are an open item.

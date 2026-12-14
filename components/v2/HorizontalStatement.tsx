@@ -40,10 +40,11 @@ export function HorizontalStatement({
     <section ref={ref} aria-label={phrases.join(" ")} className="on-night relative bg-night text-on-night" style={{ height: `${height}vh` }}>
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         <div aria-hidden className="absolute inset-0 grid grid-cols-3 grid-rows-3 gap-2 p-2 md:grid-cols-4">
-          {mosaic.slice(0, 12).map((ph, i) => (
+          {/* Exactly fills the grid: 3×3 on phones (7 tiles, two tall), 4×3 on desktop (10 tiles). */}
+          {mosaic.slice(0, 10).map((ph, i) => (
             <div
               key={ph.src + i}
-              className={`relative overflow-hidden ${i % 5 === 1 ? "row-span-2" : ""} ${i > 8 ? "hidden md:block" : ""}`}
+              className={`relative overflow-hidden ${i % 5 === 1 ? "row-span-2" : ""} ${i > 6 ? "hidden md:block" : ""}`}
               style={{ transform: `translate3d(0, calc(var(--p, 0) * ${(i % 3) * -24}px), 0) scale(calc(1.04 + var(--p, 0) * 0.05))` }}
             >
               <Image src={ph.src} alt="" fill sizes="(min-width: 768px) 25vw, 33vw" className="bw object-cover opacity-55" quality={60} />

@@ -43,12 +43,15 @@ export const socials = [
 
 export const primaryNav = [
   { href: "/about-us", label: "About" },
+  { href: "/visit", label: "Plan a visit" },
   { href: "/locations", label: "Locations" },
   { href: "/sermons", label: "Sermons" },
   { href: "/events", label: "Events" },
 ];
 
 export const moreNav = [
+  { href: "/online", label: "Join Online", blurb: "Messages, livestreams and online prayer" },
+  { href: "/leadership", label: "Leadership", blurb: "Set Man, Lead Pastor and Pointmen" },
   { href: "/our-mission", label: "Our Mission", blurb: "Why RCN exists" },
   { href: "/our-values", label: "Our Values", blurb: "Seven values we live by" },
   { href: "/join-a-team", label: "Join a Team", blurb: "Serve at your branch or on the network team" },

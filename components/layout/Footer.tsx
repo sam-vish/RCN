@@ -8,7 +8,10 @@ import { Pending } from "@/components/ui";
 import { NewsletterForm } from "@/components/forms/forms";
 
 const quick = [
+  { href: "/visit", label: "Plan your visit" },
+  { href: "/online", label: "Join online" },
   { href: "/about-us", label: "About RCN" },
+  { href: "/leadership", label: "Leadership" },
   { href: "/our-mission", label: "Our Mission" },
   { href: "/our-values", label: "Our Values" },
   { href: "/join-a-team", label: "Join a Team" },
@@ -48,8 +51,8 @@ export function Footer() {
       {/* Two ways in */}
       <div className="wrap grid border-b border-ink/15 md:grid-cols-2">
         {[
-          { kicker: "RCN", big: "In person", href: "/locations", cta: "Find a branch", note: "Branches across the United States and Canada, and growing." },
-          { kicker: "RCN", big: "Online", href: "/sermons", cta: "Watch messages", note: "Over a thousand messages, free, whenever you need them." },
+          { kicker: "RCN", big: "In person", href: "/visit", cta: "Plan your visit", note: "Branches across the United States and Canada, and growing." },
+          { kicker: "RCN", big: "Online", href: "/online", cta: "Join online", note: "Over a thousand messages, free, whenever you need them." },
         ].map((x, i) => (
           <Link key={x.big} href={x.href} className={`group block py-12 md:py-16 ${i === 1 ? "md:border-l md:border-ink/15 md:pl-12" : "md:pr-12"}`}>
             <span className="display block text-[clamp(26px,3vw,40px)] text-ink/90">{x.kicker}</span>

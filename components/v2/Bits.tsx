@@ -48,7 +48,7 @@ export function PhotoStrip({ items, className = "" }: { items: Photo[]; classNam
     <div className={`grid grid-cols-2 gap-2 md:grid-cols-4 ${className}`} aria-hidden>
       {items.slice(0, 3).map((p, i) => (
         <div key={p.src + i} className={`relative overflow-hidden ${i === 0 ? "col-span-2 aspect-[16/9]" : "aspect-[4/5] md:aspect-auto"}`}>
-          <Image src={p.src} alt="" fill sizes={i === 0 ? "50vw" : "25vw"} className="bw object-cover" quality={70} />
+          <Image src={p.src} alt="" fill sizes={i === 0 ? "50vw" : "25vw"} className="bw object-cover" quality={75} />
         </div>
       ))}
     </div>
