@@ -4,7 +4,7 @@ import { GatheringTicker } from "@/components/home/GatheringTicker";
 import { Kinetic } from "@/components/v2/Kinetic";
 import { ScrubText } from "@/components/v2/ScrubText";
 import { HeroVideo } from "@/components/v2/HeroVideo";
-import { StackCards } from "@/components/v2/StackCards";
+import { Instruments } from "@/components/v2/Instruments";
 import { ExpandingReel } from "@/components/v2/ExpandingReel";
 import { FilmStrip } from "@/components/v2/FilmStrip";
 import { HeroPointer, HeroTile, HeroTileImage, Seal } from "@/components/v2/HeroMotion";
@@ -145,13 +145,13 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* 3 · The three instruments: a deck of full-screen cards, each sliding over the last */}
-      <StackCards
-        kicker="Our instruments"
-        cards={[
-          { ...instruments[0], label: "Prayer", video: "prayer", strip: [more.moHands, more.houPraying, more.mgPrayer], href: "/prayer", cta: "Send a prayer request" },
-          { ...instruments[1], label: "The Word", video: "conference", strip: [more.chadashTeaching, more.houListen, more.dalPreach], href: "/sermons", cta: "Watch messages" },
-          { ...instruments[2], label: "Breaking of bread", video: "fellowship", strip: [more.arrHug, more.atlWelcome, more.moAmong], href: "/visit", cta: "Plan your visit" },
+      {/* 3 · The three instruments: one pinned spread; the words on the left, a framed window on
+          the right where each clip slides in over the last */}
+      <Instruments
+        items={[
+          { ...instruments[0], label: "Prayer", video: "prayer", href: "/prayer", cta: "Send a prayer request" },
+          { ...instruments[1], label: "The Word", video: "conference", href: "/sermons", cta: "Watch messages" },
+          { ...instruments[2], label: "Breaking of bread", video: "fellowship", href: "/visit", cta: "Plan your visit" },
         ]}
       />
 

@@ -17,13 +17,24 @@ type Props = {
   priority?: boolean;
   objectPosition?: string;
   onTime?: (t: number) => void;
+  /** Hold the video (and don't download it) while true, e.g. a layer that isn't showing yet. */
+  paused?: boolean;
   children?: ReactNode;
 };
 
-export function LoopVideo({ name, mobileName, className = "relative", priority, objectPosition = "50% 50%", onTime, children }: Props) {
+export function LoopVideo({ name, mobileName, className = "relative", priority, objectPosition = "50% 50%", onTime, paused = false, children }: Props) {
   const wrap = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
+  const held = useRef(paused);
+  const resume = useRef<(() => void) | null>(null);
+  const inView = useRef(false);
+
+  useEffect(() => {
+    held.current = paused;
+    if (paused) video.current?.pause();
+    else if (inView.current) resume.current?.();
+  }, [paused]);
 
   useEffect(() => {
     const v = video.current;
@@ -56,23 +67,29 @@ export function LoopVideo({ name, mobileName, className = "relative", priority, 
     const onLoad = () =>
       setTimeout(() => {
         ready = true;
-        if (pendingPlay) {
+        if (pendingPlay && !held.current) {
           load();
           v.play().catch(() => {});
         }
       }, 600);
     if (!ready) window.addEventListener("load", onLoad, { once: true });
 
+    const start = () => {
+      if (held.current) return;
+      if (!ready) {
+        pendingPlay = true;
+        return;
+      }
+      load();
+      v.play().catch(() => {});
+    };
+    resume.current = start;
+
     const io = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          if (!ready) {
-            pendingPlay = true;
-            return;
-          }
-          load();
-          v.play().catch(() => {});
-        } else {
+        inView.current = entry.isIntersecting;
+        if (entry.isIntersecting) start();
+        else {
           pendingPlay = false;
           v.pause();
         }
@@ -82,6 +99,7 @@ export function LoopVideo({ name, mobileName, className = "relative", priority, 
     io.observe(el);
     return () => {
       io.disconnect();
+      resume.current = null;
       window.removeEventListener("load", onLoad);
     };
   }, [name, mobileName, priority]);

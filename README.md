@@ -24,8 +24,10 @@ feature, new logo top-left, an "Other branches" popup, off-white background, pho
   speeds on scroll and shift with the pointer; a slowly turning seal; the **latest message playing
   silently** beside it (YouTube, muted, starts after the page loads, opens with sound on click) →
   the footage opens from a window to full bleed ("One family. Many cities.") → mission lighting up
-  word by word → **a deck of full-screen cards** (Prayer · The Word · Breaking of bread), each
-  sliding over the last while the one beneath settles back → two rows of photos drifting in
+  word by word → **the three instruments as one pinned spread** (the words on the left, the
+  current one comes forward as a hairline fills under it; a framed window on the right where
+  each clip slides up over the last, with a rolling 01–03 counter and the copy swapping
+  beneath; only the clips in view or next in line play) → two rows of photos drifting in
   opposite directions → the **locations story** (map pinned, each branch lights up as it reaches
   the middle of the screen).
 - **Smooth scrolling:** Lenis (mouse and trackpad only; native on touch and for reduced motion).
@@ -45,7 +47,7 @@ feature, new logo top-left, an "Other branches" popup, off-white background, pho
 - **Footer:** "RCN In person / RCN Online", five link columns split by hairlines (visit · about ·
   get involved · watch & read · follow), headquarters and newsletter, the name set huge.
 - Shared pieces live in `components/v2/` (Kinetic, ScrubText, HeroMotion, ExpandingReel,
-  StackCards, FilmStrip, LocationsStory, Bits) and `components/layout/OtherBranches.tsx`.
+  Instruments, FilmStrip, LocationsStory, Bits) and `components/layout/OtherBranches.tsx`.
 
 **Swapping in the media lead's photos/video:** photos are listed in `content/photos.ts` (files in
 `public/images/stills/` and `public/images/gatherings/`). Replace a file, keep its name, done; they

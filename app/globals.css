@@ -149,22 +149,34 @@ body {
 /* Floating photo tiles in the hero collage drift gently with scroll. */
 .drift { transform: translate3d(0, calc(var(--sy, 0) * var(--k, 0.1) * -1px), 0); will-change: transform; }
 
-/* Stacking cards: each card settles back (scale + dim) as the next one slides over it.
-   --p is the section's pinned progress; --i the card index; --n the card count. */
+/* Header height, for anything that pins beneath the header. */
 :root { --header-h: 72px; }
 @media (min-width: 768px) { :root { --header-h: 80px; } }
-.stack-inner {
-  --c: clamp(0, calc(var(--p, 0) * (var(--n) - 1) - var(--i)), 1);
-  transform: scale(calc(1 - 0.05 * var(--c)));
-  transform-origin: 50% 0;
+
+/* Instruments spread. --p: the section's pinned progress (0→1); --n: item count; --i: index.
+   x = p·n runs 0→n; item i owns x ∈ [i, i+1]. Its clip slides in around x = i (±0.2):
+   --t 0→1 brings it in, --h 0→1 is the slow drift while it holds, --o 0→1 pushes it out. */
+.ins-layer, .ins-word, .ins-fill { --x: calc(var(--p, 0) * var(--n, 3)); }
+.ins-layer {
+  --t: clamp(0, calc((var(--x) - var(--i) + 0.2) / 0.4), 1);
+  transform: translate3d(0, calc((1 - var(--t)) * 100%), 0);
   will-change: transform;
 }
-.stack-inner::after { content: ""; position: absolute; inset: 0; background: #000; opacity: calc(var(--c) * 0.6); pointer-events: none; z-index: 20; }
-.stack-media {
-  --e: clamp(0, calc(var(--p, 0) * (var(--n) - 1) - var(--i) + 1), 1);
-  transform: scale(calc(1.14 - 0.14 * var(--e)));
+.ins-layer:first-child { --t: 1; }
+.ins-zoom {
+  --h: clamp(0, calc(var(--x) - var(--i)), 1);
+  --o: clamp(0, calc((var(--x) - var(--i) - 0.8) / 0.4), 1);
+  transform: translate3d(0, calc((1 - var(--t)) * -86% - var(--o) * 9%), 0) scale(calc(1.12 - 0.08 * var(--t) + 0.05 * var(--h)));
   will-change: transform;
 }
+.ins-dim { --o: clamp(0, calc((var(--x) - var(--i) - 0.8) / 0.4), 1); opacity: calc(var(--o) * 0.55); }
+.ins-fill { transform: scaleX(clamp(0, calc(var(--x) - var(--i)), 1)); }
+.ins-label { color: color-mix(in srgb, var(--ink) 16%, transparent); transition: color 600ms var(--ease), transform 800ms var(--ease); }
+.ins-word[data-on="true"] .ins-label { color: var(--ink); transform: translateX(0.08em); }
+.ins-text > * { opacity: 0; transform: translateY(18px); transition: opacity 350ms var(--ease), transform 700ms var(--ease); }
+.ins-text[data-on="true"] > * { opacity: 1; transform: none; transition-duration: 600ms, 800ms; }
+.ins-text[data-on="true"] > :nth-child(2) { transition-delay: 70ms; }
+.ins-text[data-on="true"] > :nth-child(3) { transition-delay: 140ms; }
 
 /* Hero tiles: each frame wipes open from the bottom, staggered by --d, then drifts with scroll
    (outer .drift) and with the pointer (--mx/--my set on the hero, depth --z). */
@@ -274,7 +286,7 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .pin-pulse, .ticker-track, .live-dot, .rise, .kinetic .ch, .tile-in, .tile-in > *, .spin-slow, .film-track, .menu-sheet[open], .menu-line > span { animation: none !important; }
-  .parallax, .stack-inner, .stack-media { transform: none !important; }
+  .parallax { transform: none !important; }
   .reel-frame { clip-path: none !important; }
   .drift { transform: none; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
