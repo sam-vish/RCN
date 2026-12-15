@@ -95,7 +95,7 @@ export function Header() {
         {dark && <div aria-hidden className="pointer-events-none absolute inset-0 -bottom-10 bg-gradient-to-b from-night/70 to-transparent" />}
         <div className="wrap relative flex h-[72px] items-center justify-between gap-6 md:h-20">
           <Link href="/" className="shrink-0">
-            <RcnLogo tone={dark ? "night" : "ink"} priority className="h-9 2xl:h-11" />
+            <RcnLogo variant="stacked" tone={dark ? "night" : "ink"} priority className="h-[50px] md:h-[58px]" />
           </Link>
           <button
             ref={burger}
@@ -127,7 +127,7 @@ export function Header() {
           <div className="on-night flex min-h-full flex-col">
             <div className="wrap flex h-[72px] shrink-0 items-center justify-between md:h-20">
               <Link href="/" onClick={() => setMenu(false)} className="shrink-0">
-                <RcnLogo tone="night" className="h-9 2xl:h-11" />
+                <RcnLogo variant="stacked" tone="night" className="h-[50px] md:h-[58px]" />
               </Link>
               <button ref={closer} type="button" className="-mr-2 grid h-12 w-12 place-items-center" aria-label="Close menu" onClick={() => setMenu(false)}>
                 <Burger open />

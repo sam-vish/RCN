@@ -1,13 +1,13 @@
 /* eslint-disable @next/next/no-img-element -- small static SVG logos; next/image adds nothing here */
 
-// RCN North America logo, rebuilt as vectors from the ministry's file
-// (brand/source/rcn-na-logo-original.jpg → brand/scripts/build_logo.py → public/brand/*.svg).
-// Two lockups: "stacked" (the original: four lines) and "horizontal" (same mark and type on two
-// lines, for the site header where four lines would be too small to read).
+// RCN North America logo, rebuilt as vectors from the ministry's files
+// (brand/source/ → brand/scripts/build_logo.py → public/brand/*.svg).
+// Two lockups: "stacked" (the original: mark | four lines; used in the header, menu and footer)
+// and "horizontal" (same mark and type on two lines, for very wide, short spaces).
 
 const LOGO = {
-  horizontal: { w: 5635, h: 994.2 },
-  stacked: { w: 1638.2, h: 994.2 },
+  horizontal: { w: 5703.1, h: 994.2 },
+  stacked: { w: 2137.1, h: 993.9 },
 };
 
 export function RcnLogo({

@@ -1,12 +1,15 @@
 """
 Rebuild the RCN North America logo as clean vectors and export every variant.
 
-Source: brand/source/rcn-na-logo-original.jpg (447 px JPEG supplied by the ministry).
-- The mark (flame + three people) was traced per colour at 8x from that file
-  (brand/source/trace/*.svg); the three heads are exact circles fitted to the original.
-- The wordmark is set in Montserrat (SIL OFL, brand/fonts/) — the closest free match to the
-  original lettering (likely Gotham) — fitted to the original's line positions, size and spacing,
-  then converted to outlines so no font is needed to display the files.
+Sources (both supplied by the ministry):
+- brand/source/rcn-na-logo-original.jpg (447 px): the mark (flame + three people) was traced per
+  colour at 8x from it (brand/source/trace/*.svg); the three heads are exact circles.
+- brand/source/rcn-na-logo-original-1600.jpg (1600 px, Dec 2026, the original lockup flattened
+  onto black): the wordmark. It is set in Open Sans (SIL OFL, brand/fonts/) — SemiBold for
+  "Remnant / Christian / Network", Light for "North America", all near-black. Typeface chosen by
+  overlaying it on the original's letterforms; weights chosen by matching measured stroke widths
+  (SemiBold 14.5 px vs the original's 14.5 px; Light 6.4 px vs ~7 px). Each line is fitted to its
+  measured box, then converted to outlines so no font is needed to display the files.
 
 Run:  python brand/scripts/build_logo.py      (needs: pillow numpy fonttools uharfbuzz cairosvg)
 Writes brand/export/** and copies the web set into public/brand/.
@@ -30,19 +33,19 @@ ROOT = Path(__file__).resolve().parents[2]
 BRAND = ROOT / "brand"
 OUT = BRAND / "export"
 WEB = ROOT / "public" / "brand"
-FONT_MAIN = BRAND / "fonts" / "Montserrat-400.ttf"
-FONT_SUB = BRAND / "fonts" / "Montserrat-500.ttf"
+FONT_MAIN = BRAND / "fonts" / "OpenSans-600.ttf"
+FONT_SUB = BRAND / "fonts" / "OpenSans-300.ttf"
 
 # Colours sampled from the original (saturated core pixels, not JPEG edges).
 C = {
     "red": "#CF2A27",  # upper flame
     "orange": "#E06524",  # lower flame (≈ the site accent #DF6526)
     "navy": "#1A143E",  # people + divider
-    "ink": "#161616",  # "Remnant Christian Network"
-    "sub": "#D4602A",  # "North America"
+    "ink": "#111111",  # the wordmark (all four lines in the original)
+    "sub": "#111111",  # "North America" (same ink, Light weight)
 }
 # Reversed set for dark backgrounds: navy/ink go white, oranges lift a touch for contrast.
-C_REV = {**C, "navy": "#FFFFFF", "ink": "#FFFFFF", "sub": "#F28C4E", "orange": "#EE7432", "red": "#E0392F"}
+C_REV = {**C, "navy": "#FFFFFF", "ink": "#FFFFFF", "sub": "#FFFFFF", "orange": "#EE7432", "red": "#E0392F"}
 
 
 # ---------------------------------------------------------------- mark ----------
@@ -129,30 +132,48 @@ def fit_track(path: Path, text: str, size: float, width: float) -> float:
 
 
 # ------------------------------------------------------------- lockups ----------
-# Measured from the original at 1788 px: ink boxes (left, top, right, baseline).
-LINES = {
-    "Remnant": (653, 452, 1675, 620),
-    "Christian": (647, 646, 1643, 816),
-    "Network": (653, 845, 1620, 1012),
+# Wordmark boxes measured on rcn-na-logo-original-1600.jpg, in that image's pixels:
+# (left, top of ink, right, baseline) and the font size that fills the box.
+SRC_LINES = {
+    "Remnant": ((568, 534, 1159, 631), FONT_MAIN),
+    "Christian": ((560, 657, 1151, 756), FONT_MAIN),
+    "Network": ((568, 785, 1127, 882), FONT_MAIN),
+    "North America": ((568, 897, 1436, 994), FONT_SUB),
 }
-NA = (645, 1126, 1680, 1241)
-DIVIDER = (545, 379, 553, 1335)
-MAIN_SIZE = 230  # one size for all three lines (the original's), spacing fitted per line
-NA_SIZE = 150.7
+SRC_DIVIDER = (496, 480, 501, 1022)
+# The same mark in both: its box in the 1600 px file (left, top, bottom) ↔ master units.
+SRC_MARK = (252, 489, 1028)
+MASTER_MARK = (114, 396, 1336)
+K = (MASTER_MARK[2] - MASTER_MARK[1]) / (SRC_MARK[2] - SRC_MARK[1])
+
+
+def to_master(x: float, y: float) -> tuple[float, float]:
+    return MASTER_MARK[0] + (x - SRC_MARK[0]) * K, MASTER_MARK[1] + (y - SRC_MARK[1]) * K
+
+
+DIVIDER = (*to_master(*SRC_DIVIDER[:2]), *to_master(*SRC_DIVIDER[2:]))
+
+
+def _ink_top(path: Path, text: str) -> float:
+    """Height of the tallest glyph in `text`, in em."""
+    tt, gs, order, font, upem = _font(path)
+    return max(b[3] for name, _ in _shape(path, text, 0) if (b := _bounds(gs, name))) / upem
 
 
 def stacked(col: dict) -> tuple[str, tuple]:
-    """The original stacked lockup, redrawn."""
+    """The original stacked lockup, redrawn: mark | divider | four lines."""
     parts = [mark_svg(col)]
     x0, y0, x1, y1 = DIVIDER
-    parts.append(f'<rect x="{x0}" y="{y0}" width="{x1 - x0}" height="{y1 - y0}" fill="{col["navy"]}"/>')
-    for text, (l, t, r, b) in LINES.items():
-        tr = fit_track(FONT_MAIN, text, MAIN_SIZE, r - l)
-        parts.append(f'<path fill="{col["ink"]}" d="{text_path(FONT_MAIN, text, MAIN_SIZE, tr, l, b)}"/>')
-    l, t, r, b = NA
-    tr = fit_track(FONT_SUB, "North America", NA_SIZE, r - l)
-    parts.append(f'<path fill="{col["sub"]}" d="{text_path(FONT_SUB, "North America", NA_SIZE, tr, l, b)}"/>')
-    return "".join(parts), (80, 379, 1680, 1335)
+    parts.append(f'<rect x="{x0:.1f}" y="{y0:.1f}" width="{x1 - x0:.1f}" height="{y1 - y0:.1f}" fill="{col["navy"]}"/>')
+    right = 0.0
+    for text, ((l, t, r, b), font) in SRC_LINES.items():
+        (ml, mt), (mr, mb) = to_master(l, t), to_master(r, b)
+        size = (mb - mt) / _ink_top(font, text)
+        tr = fit_track(font, text, size, mr - ml)
+        fill = col["sub"] if font == FONT_SUB else col["ink"]
+        parts.append(f'<path fill="{fill}" d="{text_path(font, text, size, tr, ml, mb)}"/>')
+        right = max(right, mr)
+    return "".join(parts), (80, min(y0, MASTER_MARK[1]), right, max(y1, MASTER_MARK[2]))
 
 
 def horizontal(col: dict) -> tuple[str, tuple]:
@@ -162,12 +183,12 @@ def horizontal(col: dict) -> tuple[str, tuple]:
     h = bottom - top
     x0, _, x1, _ = DIVIDER
     parts.append(f'<rect x="{x0}" y="{top}" width="{x1 - x0}" height="{h}" fill="{col["navy"]}"/>')
-    left = 653
-    size1 = 0.27 * h / 0.70  # cap height = 27% of the mark (Montserrat caps are 0.70 em)
+    left = DIVIDER[2] + 100
+    size1 = 0.27 * h / 0.714  # cap height = 27% of the mark (Open Sans caps are 0.714 em)
     size2 = size1 * 0.78
-    tr1 = -0.012
-    tr2 = -0.005  # natural spacing, like the original's "North America"
-    cap1, cap2 = size1 * 0.70, size2 * 0.70
+    tr1 = 0.03  # the original's open spacing
+    tr2 = 0.02  # the original's "North America" spacing
+    cap1, cap2 = size1 * 0.714, size2 * 0.714
     gap = cap1 * 0.62
     block = cap1 + gap + cap2
     b1 = top + (h - block) / 2 + cap1
