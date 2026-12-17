@@ -12,6 +12,20 @@ cp .env.example .env.local   # optional for local dev
 npm run dev                  # http://localhost:3000
 ```
 
+## V4 (branch `v4`) — home page clarity pass
+
+Built on V2 from the round 1 feedback (14 Dec 2026). Where this differs from the V2 notes below,
+this section is current.
+
+- **Hero:** the headline has the middle column to itself, with two equal frames on each side
+  (under it on phones). Nothing overlaps or drifts over the text. The latest message is one card
+  below it that opens the player.
+- **Swap the hero photos:** `heroPhotos` in `content/photos.ts`. Two per side, 3:4 portrait,
+  600 × 800 or larger; `focus` sets which part of the photo stays in frame.
+- **Change "This week":** `content/this-week.ts`. `"auto"` lists each branch's next gathering;
+  replace it with a list to show exactly those events.
+- **Footer wordmark:** sized to its container, so all seven letters show from 320px up.
+
 ## V2 (branch `v2`) — modelled on 2819church.org
 
 From the 8 Dec call: more eye-catching, still easy to use, keep the structure and the locations
@@ -46,7 +60,7 @@ feature, new logo top-left, an "Other branches" popup, off-white background, pho
   their own YouTube channels); the ministry says ~28, so the rest are an open item.
 - **Footer:** "RCN In person / RCN Online", five link columns split by hairlines (visit · about ·
   get involved · watch & read · follow), headquarters and newsletter, the name set huge.
-- Shared pieces live in `components/v2/` (Kinetic, ScrubText, HeroMotion, ExpandingReel,
+- Shared pieces live in `components/v2/` (Kinetic, ScrubText, HeroImages, ExpandingReel,
   Instruments, FilmStrip, LocationsStory, Bits) and `components/layout/OtherBranches.tsx`.
 
 **Swapping in the media lead's photos/video:** photos are listed in `content/photos.ts` (files in

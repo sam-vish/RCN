@@ -50,10 +50,10 @@ export function LocationsStory() {
           const on = b.slug === active;
           return (
             <li key={b.slug} data-slug={b.slug} onMouseEnter={() => setActive(b.slug)} className="border-b border-ink/15">
-              <Link href={`/branches/${b.slug}`} className="group grid grid-cols-[auto_1fr_auto] items-baseline gap-x-5 py-6 md:py-8" onFocus={() => setActive(b.slug)}>
+              <Link href={`/branches/${b.slug}`} className="group grid grid-cols-[auto_1fr_auto] items-baseline gap-x-5 py-6 max-[359px]:gap-x-3 md:py-8" onFocus={() => setActive(b.slug)}>
                 <span className={`mono transition-colors ${on ? "text-accent" : "text-muted"}`}>{String(i + 1).padStart(2, "0")}</span>
                 <span>
-                  <span className={`display block text-[clamp(30px,3.6vw,54px)] transition-colors duration-300 ${on ? "text-ink" : "text-ink/35"}`}>{b.city}</span>
+                  <span className={`display block text-[clamp(30px,3.6vw,54px)] max-[359px]:text-[24px] transition-colors duration-300 ${on ? "text-ink" : "text-ink/35"}`}>{b.city}</span>
                   <span className={`mt-2 block text-[15px] transition-colors ${on ? "text-ink/80" : "text-muted"}`}>
                     {b.shortName}
                     {b.isHQ ? " · Headquarters" : ""} · <NextLabel slug={b.slug} />

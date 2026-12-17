@@ -142,13 +142,6 @@ body {
 .strike { position: relative; white-space: nowrap; }
 .strike::after { content: ""; position: absolute; left: 0; right: 0; top: 0.98em; height: 0.07em; background: var(--accent); transform-origin: left; transform: scaleX(var(--p, 0)); }
 
-/* Headline words that stay readable over photos: white + difference reads dark on paper and
-   light on dark images (the 2819 hero trick). */
-.blend { color: #fff; mix-blend-mode: difference; }
-
-/* Floating photo tiles in the hero collage drift gently with scroll. */
-.drift { transform: translate3d(0, calc(var(--sy, 0) * var(--k, 0.1) * -1px), 0); will-change: transform; }
-
 /* Header height, for anything that pins beneath the header. */
 :root { --header-h: 72px; }
 @media (min-width: 768px) { :root { --header-h: 80px; } }
@@ -178,13 +171,12 @@ body {
 .ins-text[data-on="true"] > :nth-child(2) { transition-delay: 70ms; }
 .ins-text[data-on="true"] > :nth-child(3) { transition-delay: 140ms; }
 
-/* Hero tiles: each frame wipes open from the bottom, staggered by --d, then drifts with scroll
-   (outer .drift) and with the pointer (--mx/--my set on the hero, depth --z). */
+/* Hero frames: each wipes open from the bottom, staggered by --d. */
 .tile-in { animation: tile-in 1300ms var(--ease) both; animation-delay: var(--d, 0ms); }
 @keyframes tile-in { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
 .tile-in > * { animation: tile-zoom 1800ms var(--ease) both; animation-delay: var(--d, 0ms); }
 @keyframes tile-zoom { from { transform: scale(1.25); } to { transform: scale(1); } }
-.parallax { transform: translate3d(calc(var(--mx, 0) * var(--z, 10) * 1px), calc(var(--my, 0) * var(--z, 10) * 1px), 0); transition: transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+.parallax { transition: transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1); }
 
 /* Full-screen menu: the sheet wipes down, then each big line rises out of its own slot. */
 .menu-sheet[open] { animation: menu-in 520ms var(--ease) both; }
@@ -192,10 +184,6 @@ body {
 .menu-line { overflow: hidden; padding-bottom: 0.04em; }
 .menu-line > span { display: inline-block; animation: line-in 760ms var(--ease) both; animation-delay: calc(160ms + var(--i, 0) * 55ms); }
 @keyframes line-in { from { transform: translateY(105%); } to { transform: none; } }
-
-/* Rotating seal: text on a circle, turning slowly. */
-.spin-slow { animation: spin 28s linear infinite; }
-@keyframes spin { to { transform: rotate(360deg); } }
 
 /* Expanding reel: the frame opens from an inset window to full bleed as --p runs 0→1. */
 .reel-frame {
@@ -285,10 +273,9 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pin-pulse, .ticker-track, .live-dot, .rise, .kinetic .ch, .tile-in, .tile-in > *, .spin-slow, .film-track, .menu-sheet[open], .menu-line > span { animation: none !important; }
+  .pin-pulse, .ticker-track, .live-dot, .rise, .kinetic .ch, .tile-in, .tile-in > *, .film-track, .menu-sheet[open], .menu-line > span { animation: none !important; }
   .parallax { transform: none !important; }
   .reel-frame { clip-path: none !important; }
-  .drift { transform: none; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
   .arc { stroke-dashoffset: 0; animation: none !important; }
   .js .map-pin { opacity: 1; transform: none; transition: none; }

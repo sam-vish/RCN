@@ -1,17 +1,16 @@
 import Link from "next/link";
-import { PlayTrigger } from "@/components/motion/VideoModal";
 import { GatheringTicker } from "@/components/home/GatheringTicker";
+import { LatestMessage } from "@/components/home/LatestMessage";
 import { Kinetic } from "@/components/v2/Kinetic";
 import { ScrubText } from "@/components/v2/ScrubText";
-import { HeroVideo } from "@/components/v2/HeroVideo";
+import { HeroImages } from "@/components/v2/HeroImages";
 import { Instruments } from "@/components/v2/Instruments";
 import { ExpandingReel } from "@/components/v2/ExpandingReel";
 import { FilmStrip } from "@/components/v2/FilmStrip";
-import { HeroPointer, HeroTile, HeroTileImage, Seal } from "@/components/v2/HeroMotion";
 import { LocationsStory } from "@/components/v2/LocationsStory";
 import { OtherBranches } from "@/components/layout/OtherBranches";
 import { instruments } from "@/content/words";
-import { filmStrip, more } from "@/content/photos";
+import { filmStrip, heroPhotos } from "@/content/photos";
 import { site } from "@/content/site";
 import { getLibrary } from "@/lib/sermons";
 import { pageMetadata } from "@/lib/seo";
@@ -36,30 +35,18 @@ export default async function Home() {
 
   return (
     <>
-      {/* 1 · Hero: the headline among floating frames of real RCN gatherings (photos + live loops).
-          Frames wipe open in sequence, drift at different speeds on scroll, and shift with the
-          pointer. Video frames sit clear of the inverting headline letters (cheap to composite). */}
-      <HeroPointer className="relative overflow-hidden pb-14 pt-28 md:min-h-[100svh] md:pb-16 md:pt-[172px]">
-        <div aria-hidden className="pointer-events-none absolute inset-0 hidden md:block">
-          <HeroTile src={more.moWorshipHall.src} priority sizes="15vw" className="right-[31%] top-[13%] h-[19%] w-[14%]" k={0.22} z={-14} d={150} />
-          <HeroTile src={more.moPraying.src} sizes="12vw" className="left-[-1.5%] top-[47%] h-[21%] w-[11%]" k={0.3} z={18} d={350} />
-          <HeroTile src={more.moChoirLights.src} sizes="9vw" className="right-[21.5%] top-[10%] h-[8.5%] w-[7.5%]" k={0.12} z={8} d={500} />
-          <HeroTile src={more.mgPreach.src} sizes="8vw" className="right-[2.5%] top-[11%] h-[16%] w-[7.5%]" k={0.16} z={-10} d={650} />
-          <HeroTile video="band" className="bottom-[4%] right-[var(--gutter)] h-[19%] w-[17%]" k={0.08} z={12} d={800} />
-          <HeroTile video="worship" className="bottom-[3%] left-[43%] h-[17%] w-[13%]" k={0.2} z={-16} d={950} />
-          <HeroTile src={more.houChoir.src} sizes="9vw" className="right-[11%] top-[10%] h-[11%] w-[7%]" k={0.34} z={22} d={1100} />
-          <Seal className="absolute bottom-[5%] left-[60%] h-[140px] w-[140px] text-ink" />
-        </div>
-
-        <div className="wrap relative">
-          <h1 className="display max-w-[14ch] text-[clamp(48px,8.4vw,140px)] leading-[0.86]">
-            <Kinetic text="Striving for the rebirth of apostolic Christianity." accent={["apostolic"]} blend />
-          </h1>
-
-          <div className="mt-10 md:mt-12">
-            <div>
-              <p className="max-w-md text-lg text-ink/80 md:text-xl">{site.intro}</p>
-              <div className="mt-7 flex flex-wrap gap-x-6 gap-y-3">
+      {/* 1 · Hero: the headline alone in the middle column, the same two frames either side of it,
+          and the latest message underneath. On phones: headline, frames, latest message. */}
+      <section aria-labelledby="hero-h" className="pb-14 pt-[calc(var(--header-h)+28px)] md:pb-16 md:pt-[calc(var(--header-h)+24px)]">
+        <div className="wrap">
+          <div className="grid grid-cols-2 items-center gap-x-2 gap-y-10 md:grid-cols-[minmax(0,1fr)_minmax(0,5.2fr)_minmax(0,1fr)] md:gap-x-6 lg:gap-x-8">
+            <div className="col-span-2 text-center [container-type:inline-size] md:col-span-1 md:col-start-2 md:row-start-1">
+              {/* Sized to the column (cqw), so the longest line always fits beside the frames. */}
+              <h1 id="hero-h" className="display text-[12.7cqw] leading-[0.9]">
+                <Kinetic text={"Striving for\nthe rebirth of\napostolic\nChristianity."} accent={["apostolic"]} />
+              </h1>
+              <p className="mx-auto mt-7 max-w-md text-lg text-ink/80 md:text-xl">{site.intro}</p>
+              <div className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-3">
                 <Link href="/visit" className="mono-link">
                   Plan your visit
                 </Link>
@@ -69,35 +56,13 @@ export default async function Home() {
                 <OtherBranches className="mono-link">Other branches</OtherBranches>
               </div>
             </div>
-
-            {latest && (
-              // Desktop: sits at the right beside the headline (clear of the inverting letters, so a
-              // playing video never forces the blend to recomposite). Phones: in the flow.
-              <div className="mt-12 md:absolute md:right-[var(--gutter)] md:top-[27%] md:mt-0 md:w-[30%] lg:w-[27%]">
-                <div className="mb-3 flex items-baseline justify-between gap-4">
-                  <p className="display text-[clamp(26px,2.4vw,36px)] text-accent">Latest message</p>
-                  <PlayTrigger id={latest.id} title={latest.title} className="mono-link shrink-0">
-                    Watch now ↗
-                  </PlayTrigger>
-                </div>
-                <HeroVideo id={latest.id} title={latest.title} duration={latest.duration} />
-                <p className="mt-3 line-clamp-1 text-[15px] text-muted">{latest.title}</p>
-              </div>
-            )}
+            <HeroImages photos={heroPhotos.left} className="md:col-start-1 md:row-start-1" />
+            <HeroImages photos={heroPhotos.right} className="md:col-start-3 md:row-start-1" />
           </div>
 
-          {/* Phones: the frames as a small collage under the words */}
-          <div aria-hidden className="mt-10 grid grid-cols-3 gap-2 md:hidden">
-            {[more.moWorshipHall, more.moPraying, more.arrWelcome].map((p, i) => (
-              <div key={p.src} className="tile-in relative aspect-[3/4] overflow-hidden rounded-[4px]" style={{ ["--d" as string]: `${200 + i * 150}ms` }}>
-                <div className="absolute inset-0">
-                  <HeroTileImage src={p.src} />
-                </div>
-              </div>
-            ))}
-          </div>
+          {latest && <LatestMessage id={latest.id} title={latest.title} className="mx-auto mt-10 max-w-xl md:mt-8" />}
         </div>
-      </HeroPointer>
+      </section>
 
       <GatheringTicker />
 

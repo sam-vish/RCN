@@ -162,10 +162,11 @@ export function Footer() {
       </div>
 
       {/* The name, huge */}
-      <div aria-hidden className="wrap select-none overflow-hidden">
-        <p className="display translate-y-[18%] whitespace-nowrap text-[clamp(64px,17.5vw,272px)] leading-[0.8] text-ink">
-          Remnant
-        </p>
+      <div aria-hidden className="wrap select-none pb-6 pt-8 md:pb-10 md:pt-12">
+        {/* Sized to its container (cqw), not the window, so all seven letters fit at any width. */}
+        <div className="[container-type:inline-size]">
+          <p className="display whitespace-nowrap text-[clamp(40px,19cqw,240px)] leading-none text-ink">Remnant</p>
+        </div>
       </div>
       <div className="relative z-10 border-t border-ink/15 bg-bg">
         <div className="wrap flex flex-col gap-3 py-5 text-[13px] text-muted md:flex-row md:items-center md:justify-between">

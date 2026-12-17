@@ -115,3 +115,23 @@ export const filmStrip: Photo[] = [
   more.moBallroomWide,
   more.dalPrayer,
 ];
+
+export type HeroPhoto = Photo & {
+  /** Which part of the photo stays in frame (CSS object-position). */
+  focus: string;
+};
+
+/**
+ * The four home hero frames, two on each side of the headline. Every frame is 3:4 portrait
+ * (600 × 800 or larger), so new photos at that ratio drop straight in. Keep two per side.
+ */
+export const heroPhotos: { left: readonly HeroPhoto[]; right: readonly HeroPhoto[] } = {
+  left: [
+    { ...more.moWorshipHall, focus: "50% 50%" },
+    { ...more.moPraying, focus: "50% 50%" },
+  ],
+  right: [
+    { ...more.houChoir, focus: "50% 50%" },
+    { ...more.mgPreach, focus: "50% 50%" },
+  ],
+};
