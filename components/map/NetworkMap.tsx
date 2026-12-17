@@ -24,12 +24,13 @@ export function NetworkMap({
   const night = tone === "night";
   // Labels for close neighbours would collide: nudge them.
   const labelOffset: Record<string, [number, number, "start" | "end"]> = {
+    minnesota: [-14, 5, "end"],
     boston: [12, -6, "start"],
     "new-york": [12, 4, "start"],
     philadelphia: [-12, -6, "end"],
     delaware: [12, 12, "start"],
     "maryland-dmv": [-12, 12, "end"],
-    canada: [-10, -10, "end"],
+    canada: [-12, -8, "end"],
     tulsa: [12, -4, "start"],
     "oklahoma-city": [-12, 2, "end"],
     "dallas-texas": [-12, 4, "end"],
@@ -61,7 +62,7 @@ export function NetworkMap({
               d={`M${hq.x},${hq.y} Q${mx},${my} ${p.x},${p.y}`}
               fill="none"
               stroke="#df6526"
-              strokeOpacity={active ? (active === p.slug ? 0.95 : 0.12) : night ? 0.55 : 0.45}
+              strokeOpacity={active ? (active === p.slug ? 0.95 : 0.2) : night ? 0.55 : 0.45}
               strokeWidth={active === p.slug ? 2.2 : 1.2}
               style={{ ["--len" as string]: len, ["--d" as string]: `${200 + i * 90}ms`, transition: "stroke-opacity 500ms, stroke-width 500ms" }}
             />
@@ -82,7 +83,7 @@ export function NetworkMap({
             aria-label={`${b.name.replace(", Texas", "").replace(", Florida", "")}${isHq ? " · HQ" : ""}: ${b.shortName}, ${b.city}, ${b.region}`}
             className="group outline-none"
           >
-            <g className="map-pin" style={{ ["--d" as string]: `${i * 70}ms`, opacity: dim ? 0.35 : 1, transition: "opacity 500ms" }}>
+            <g className="map-pin" style={{ ["--d" as string]: `${i * 70}ms`, opacity: dim ? 0.7 : 1, transition: "opacity 500ms" }}>
               <circle cx={p.x} cy={p.y} r={on ? 40 : 22} fill="url(#glow)" opacity={on ? 0.95 : 0.65} style={{ transition: "r 500ms" }} />
               {on && <circle cx={p.x} cy={p.y} r="13" fill="none" stroke="#df6526" strokeWidth="1.5" />}
               <circle cx={p.x} cy={p.y} r="5" fill="#df6526" className="pin-pulse" style={{ ["--d" as string]: `${(i % 5) * 450}ms` }} />
@@ -92,7 +93,7 @@ export function NetworkMap({
                   x={p.x + dx}
                   y={p.y + dy}
                   textAnchor={anchor}
-                  className={`pointer-events-none font-sans font-semibold transition-opacity ${on ? "fill-accent text-[17px]" : `text-[13px] ${night ? "fill-on-night" : "fill-ink"}`} opacity-80 group-hover:opacity-100`}
+                  className={`pointer-events-none font-sans font-semibold transition-opacity ${on ? "fill-accent-ink text-[20px] max-sm:text-[38px]" : `text-[15px] ${active ? "max-sm:hidden" : "max-sm:text-[19px]"} ${night ? "fill-on-night" : "fill-ink"}`} group-hover:opacity-100`}
                 >
                   {b.name.replace(", Texas", "").replace(", Florida", "")}
                   {isHq ? " · HQ" : ""}

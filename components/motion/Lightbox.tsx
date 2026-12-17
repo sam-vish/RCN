@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 
-/** Grid + full-screen lightbox (keyboard: ←/→/Esc). */
+/** Photo wall (first frame large, black and white until hovered) + full-screen colour lightbox (keyboard: ←/→/Esc). */
 export function Lightbox({ items }: { items: { src: string; alt: string }[] }) {
   const [i, setI] = useState<number | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -24,11 +24,11 @@ export function Lightbox({ items }: { items: { src: string; alt: string }[] }) {
 
   return (
     <>
-      <ul className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
+      <ul className="mt-6 grid grid-flow-dense grid-cols-2 gap-2 md:grid-cols-4 md:gap-3">
         {items.map((x, n) => (
-          <li key={x.src}>
-            <button type="button" onClick={() => setI(n)} className="group relative block aspect-[4/5] w-full overflow-hidden rounded-2xl bg-surface-alt" aria-label={`Open photo: ${x.alt}`}>
-              <Image src={x.src} alt={x.alt} fill sizes="(min-width: 1024px) 20vw, 45vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+          <li key={x.src} className={n === 0 ? "col-span-2 row-span-2" : ""}>
+            <button type="button" onClick={() => setI(n)} className="bw-hover group relative block aspect-[4/3] h-full w-full overflow-hidden bg-surface-alt" aria-label={`Open photo: ${x.alt}`}>
+              <Image src={x.src} alt={x.alt} fill sizes={n === 0 ? "(min-width: 768px) 48vw, 92vw" : "(min-width: 768px) 24vw, 46vw"} className="bw object-cover transition-transform duration-700 group-hover:scale-105" />
             </button>
           </li>
         ))}

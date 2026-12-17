@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { branches } from "@/content/branches";
 import { meetingTime, recurrenceLabel, tzAbbr, isActive } from "@/lib/schedule";
 import { Icon } from "@/components/ui";
@@ -18,12 +18,21 @@ export function Locator() {
   const s = useBranchSearch();
   const [selected, setSelected] = useState<string | null>(null);
   const schedules = useSchedules();
+  const mapBox = useRef<HTMLDivElement>(null);
+  /** From the list. On phones the map (and the branch card on it) sits below the list, so bring it into view. */
+  function pick(slug: string) {
+    setSelected(slug);
+    if (window.matchMedia("(max-width: 1023px)").matches) {
+      const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      mapBox.current?.scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" });
+    }
+  }
   const selBase = branches.find((b) => b.slug === selected);
   const sel = selBase && { ...selBase, meetings: schedules[selBase.slug] ?? selBase.meetings };
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[440px_1fr]">
-      <div className="flex min-h-0 flex-col">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[440px_1fr]">
+      <div className="flex min-h-0 min-w-0 flex-col">
         <form
           role="search"
           onSubmit={(e) => {
@@ -62,12 +71,12 @@ export function Locator() {
             <li key={b.slug}>
               <button
                 type="button"
-                onClick={() => setSelected(b.slug)}
+                onClick={() => pick(b.slug)}
                 aria-pressed={selected === b.slug}
                 className={`flex w-full items-center gap-4 px-5 py-4 text-left transition-colors ${selected === b.slug ? "bg-surface-alt" : "hover:bg-surface-alt/60"}`}
               >
                 <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full bg-surface-alt">
-                  {b.leaders[0]?.photo && <Image src={b.leaders[0].photo} alt="" fill sizes="48px" className="object-cover object-top" />}
+                  {b.leaders[0]?.photo && <Image src={b.leaders[0].photo} alt="" fill sizes="48px" className="bw object-cover object-top" />}
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block font-semibold">{b.shortName}</span>
@@ -88,16 +97,16 @@ export function Locator() {
         </ul>
       </div>
 
-      <div className="relative min-h-[420px] overflow-hidden rounded-3xl lg:min-h-[720px]">
+      <div ref={mapBox} className="relative min-h-[520px] overflow-hidden rounded-3xl lg:min-h-[720px]">
         <MapView points={points} selected={selected} onSelect={setSelected} origin={s.origin} className="absolute inset-0" />
         {sel && (
-          <aside aria-label={`${sel.shortName} details`} className="absolute inset-x-3 bottom-3 max-h-[75%] overflow-y-auto rounded-3xl border border-line bg-surface p-6 shadow-[0_30px_60px_-20px_rgba(23,20,18,0.45)] md:inset-x-auto md:right-4 md:top-4 md:bottom-auto md:w-[380px]">
+          <aside aria-label={`${sel.shortName} details`} className="absolute inset-x-3 bottom-14 z-10 max-h-[80%] overflow-y-auto rounded-3xl border border-line bg-surface p-6 shadow-[0_30px_60px_-20px_rgba(23,20,18,0.45)] md:inset-x-auto md:right-4 md:top-4 md:bottom-auto md:w-[380px]">
             <button type="button" onClick={() => setSelected(null)} aria-label="Close" className="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full border border-line-strong hover:border-ink">
               <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden>
                 <path d="M5 5l14 14M19 5L5 19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
               </svg>
             </button>
-            <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-accent-ink">{sel.isHQ ? "Headquarters" : "Branch"}</p>
+            <p className="mono text-accent-ink">{sel.isHQ ? "Headquarters" : "Branch"}</p>
             <p className="display mt-1 text-[30px] leading-none">{sel.shortName}</p>
             <p className="mt-2 text-[15px] text-muted">{sel.address}</p>
             <ul className="mt-4 space-y-1.5 text-[14px]">

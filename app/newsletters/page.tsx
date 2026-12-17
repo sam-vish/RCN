@@ -25,7 +25,7 @@ export default async function NewslettersPage() {
                 {items.map((n) => (
                   <li key={n.id}>
                     <a href={n.url ?? "#"} target={n.url ? "_blank" : undefined} rel="noopener noreferrer" className="group block p-7 hover:bg-surface-alt">
-                      <p className="text-[13px] font-bold uppercase tracking-[0.16em] text-muted">
+                      <p className="mono text-muted">
                         {new Date(n.published_at).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}
                       </p>
                       <p className="display mt-2 text-[25px] group-hover:text-accent-ink">{n.title}</p>
@@ -38,7 +38,7 @@ export default async function NewslettersPage() {
               <EmptyState icon="letter" title="No published newsletters yet." body="Sign up and the very first letter comes straight to your inbox." />
             )}
           </div>
-          <aside className="h-fit rounded-3xl bg-night p-8 text-on-night lg:sticky lg:top-28">
+          <aside className="on-night h-fit rounded-3xl bg-night p-8 text-on-night lg:sticky lg:top-28">
             <p className="eyebrow mb-3">Subscribe</p>
             <p className="display text-[31px] leading-tight">Get the next one by email.</p>
             <p className="mb-6 mt-2 text-on-night-muted">Conferences, branch gatherings and new messages.</p>

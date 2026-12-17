@@ -75,8 +75,7 @@ export default async function VisitPage({ params, searchParams }: { params: Prom
           <aside className="space-y-5 lg:sticky lg:top-28 lg:self-start">
             <div className="overflow-hidden rounded-3xl border border-line bg-surface">
               <div className="on-night relative bg-night p-6 text-on-night">
-                <div aria-hidden className="absolute -right-10 -top-10 h-40 w-40 rounded-full opacity-50 blur-2xl" style={{ background: "var(--branch)" }} />
-                <p className="relative text-[12px] font-bold uppercase tracking-[0.18em] text-gold">You&apos;re visiting</p>
+                <p className="relative mono text-gold">You&apos;re visiting</p>
                 <p className="display relative mt-1 text-[28px]">{b.shortName}</p>
                 <p className="relative mt-1 text-[14px] text-on-night-muted">{b.address}</p>
               </div>
@@ -108,7 +107,7 @@ export default async function VisitPage({ params, searchParams }: { params: Prom
               )}
             </div>
             <div className="rounded-3xl bg-surface-alt p-6">
-              <p className="mb-4 text-[13px] font-bold uppercase tracking-[0.18em] text-muted">What to expect</p>
+              <p className="mb-4 mono text-muted">What to expect</p>
               <ul className="space-y-3">
                 {expect.map((x) => (
                   <li key={x.title} className="flex gap-3 text-[14px]">

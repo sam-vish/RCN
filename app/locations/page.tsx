@@ -3,7 +3,6 @@ import { Locator } from "@/components/map/Locator";
 import { JsonLd } from "@/components/layout/JsonLd";
 import { OtherBranches } from "@/components/layout/OtherBranches";
 import { Opener } from "@/components/v2/Bits";
-import { LocationsStory } from "@/components/v2/LocationsStory";
 import { allBranchesAZ, branches } from "@/content/branches";
 import { SITE_URL } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
@@ -54,17 +53,6 @@ export default function LocationsPage() {
         </div>
       </section>
 
-      <section aria-labelledby="story-h" className="border-t border-ink/15 py-20 md:py-28">
-        <div className="wrap">
-          <h2 id="story-h" className="display mb-12 text-[clamp(44px,6.4vw,96px)]">
-            Every branch,
-            <br />
-            <span className="text-accent">one family.</span>
-          </h2>
-          <LocationsStory />
-        </div>
-      </section>
-
       <section aria-labelledby="all-h" className="border-t border-ink/15 py-20">
         <div className="wrap">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
@@ -86,7 +74,7 @@ export default function LocationsPage() {
                 ) : (
                   <span className="flex items-baseline justify-between gap-4 border-b border-ink/15 py-3.5">
                     <span className="font-semibold uppercase tracking-[0.02em]">
-                      {b.name} <span className="mono normal-case text-muted">· page coming soon</span>
+                      {b.name} <span className="mono block !text-[11px] text-muted">page coming soon</span>
                     </span>
                     <span className="mono text-muted">
                       {b.city}, {b.region}

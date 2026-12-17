@@ -1,5 +1,6 @@
 import { Suspense } from "react";
-import { EmptyState, PageHeader, Icon } from "@/components/ui";
+import { PageHeader, Icon } from "@/components/ui";
+import { Rows } from "@/components/v2/Bits";
 import { GivingRouter } from "@/components/forms/GivingRouter";
 import { pageMetadata } from "@/lib/seo";
 
@@ -45,15 +46,18 @@ export default async function GivingPage({ searchParams }: { searchParams: Promi
         </div>
       </section>
 
-      <section className="border-t border-line bg-surface-alt py-16 md:py-20">
-        <div className="wrap grid gap-5 lg:grid-cols-3">
-          <div>
-            <p className="eyebrow mb-3">Ways to give</p>
-            <h2 className="display text-[31px] leading-tight">Giving methods</h2>
-            <p className="mt-3 text-muted">Online, in person at a gathering, or recurring. Methods appear here as each branch&apos;s giving page goes live.</p>
-          </div>
-          <EmptyState icon="gift" title="Current giving goals" body="Active goals, such as a building fund or a conference, will appear here with progress, once the team publishes them." />
-          <EmptyState icon="letter" title="Stewardship updates" body="How gifts are used: transparency notes from the team will be published here." />
+      <section aria-labelledby="ways-h" className="border-t border-ink/15 py-16 md:py-24">
+        <div className="wrap">
+          <h2 id="ways-h" className="display mb-10 text-[clamp(40px,5.4vw,80px)]">
+            Ways to <span className="text-accent">give</span>
+          </h2>
+          <Rows
+            items={[
+              { title: "Giving methods", body: "Online, in person at a gathering, or recurring. Methods appear here as each branch's giving page goes live." },
+              { title: "Current goals", body: "Active goals, such as a building fund or a conference, will appear here with progress, once the team publishes them." },
+              { title: "Stewardship", body: "How gifts are used: transparency notes from the team will be published here." },
+            ]}
+          />
         </div>
       </section>
     </>

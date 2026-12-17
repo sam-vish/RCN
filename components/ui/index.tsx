@@ -173,10 +173,10 @@ export function PageHeader({
         // eslint-disable-next-line @next/next/no-img-element
         <img src={image} alt="" aria-hidden fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
       )}
-      {dark && <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-night/95 via-night/50 to-night/15" />}
+      {dark && <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-night/95 via-night/60 to-night/55" />}
       <div className="wrap relative z-10">
         {kicker && <p className={`mono paren mb-6 ${dark ? "text-gold" : "text-accent-ink"}`}>{kicker}</p>}
-        <h1 className="display max-w-6xl text-[clamp(48px,9vw,140px)] leading-[0.86]">{title}</h1>
+        <h1 className="display max-w-6xl text-balance text-[clamp(46px,8.4vw,132px)] leading-[0.86]">{title}</h1>
         {intro && <div className={`mt-6 max-w-2xl text-lg md:text-xl ${dark ? "text-on-night/85" : "text-muted"}`}>{intro}</div>}
         {children}
       </div>
@@ -197,17 +197,12 @@ export function EmptyState({
   icon?: "calendar" | "story" | "letter" | "photo" | "gift";
 }) {
   return (
-    <div className="relative overflow-hidden rounded-3xl border border-line bg-surface p-8 md:p-12">
-      <div aria-hidden className="absolute -right-10 -top-10 h-48 w-48 rounded-full bg-accent/10 blur-2xl" />
-      <div className="relative grid gap-6 md:grid-cols-[auto_1fr] md:items-start md:gap-10">
-        <span className="grid h-16 w-16 place-items-center rounded-2xl bg-surface-alt text-accent-ink">
-          <Icon name={icon} className="h-7 w-7" />
-        </span>
-        <div className="max-w-2xl">
-          <p className="display text-[clamp(23px,2.7vw,34px)]">{title}</p>
-          <div className="mt-3 text-muted">{body}</div>
-          {children && <div className="mt-6">{children}</div>}
-        </div>
+    <div className="grid gap-5 border-y border-ink/20 py-9 md:grid-cols-[48px_1fr] md:gap-8 md:py-12">
+      <Icon name={icon} className="h-8 w-8 text-accent" />
+      <div className="max-w-2xl">
+        <p className="display text-[clamp(26px,3.2vw,44px)]">{title}</p>
+        <div className="mt-3 text-muted">{body}</div>
+        {children && <div className="mt-6">{children}</div>}
       </div>
     </div>
   );

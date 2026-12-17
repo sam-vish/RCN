@@ -46,6 +46,14 @@ feature, new logo top-left, an "Other branches" popup, off-white background, pho
   their own YouTube channels); the ministry says ~28, so the rest are an open item.
 - **Footer:** "RCN In person / RCN Online", five link columns split by hairlines (visit · about ·
   get involved · watch & read · follow), headquarters and newsletter, the name set huge.
+- **Polish pass (branch `v3-polish`):** branches are headlined by the name people search for
+  (`branchTitle()`: Boston, Houston, Dallas; the suburb sits underneath) and listed A–Z everywhere
+  (`branchesAZ`); one solid button per key step; square corners set once in `globals.css`
+  (`--radius-*`); all footage black and white; a branch with its own colour uses it for every accent on
+  its page; `/leadership` is one wall of faces; `/gallery` shows our own stills by gathering
+  (`galleryGroups`) until albums are published; `/locations` is search + map + A–Z; if the live map
+  can't load, the drawn map takes its place; phone pill becomes "Plan a visit" on branch pages and
+  steps aside at the footer.
 - Shared pieces live in `components/v2/` (Kinetic, ScrubText, HeroMotion, ExpandingReel,
   Instruments, FilmStrip, LocationsStory, Bits) and `components/layout/OtherBranches.tsx`.
 

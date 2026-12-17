@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Map as MlMap, Marker } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
+import { NetworkMap } from "./NetworkMap";
 
 export type MapPoint = { slug: string; lat: number; lng: number; label: string; sub?: string };
 
@@ -82,7 +83,7 @@ export function MapView({
             markers.current.set(p.slug, mk);
           });
         } catch (err) {
-          console.error(err);
+          console.warn("Map unavailable, showing the drawn map instead:", err);
           setFailed(true);
         }
       },
@@ -125,7 +126,14 @@ export function MapView({
       <div ref={el} style={{ position: "absolute", inset: 0 }} data-lenis-prevent={interactive || undefined} />
       {!ready && (
         <div className="absolute inset-0 grid place-items-center text-[14px] text-muted">
-          {failed ? "The map couldn't load here. Use the address and directions links instead." : "Loading map…"}
+          {!failed ? (
+            "Loading map…"
+          ) : points.length > 1 ? (
+            // No WebGL or tiles blocked: the drawn map still shows every branch and links to it.
+            <NetworkMap tone="light" className="w-full px-4" />
+          ) : (
+            <p className="px-6 text-center">The map couldn&apos;t load here. Use the address and directions links instead.</p>
+          )}
         </div>
       )}
     </div>

@@ -79,7 +79,7 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-night/95 via-night/45 to-night/10" />
         <div className="wrap relative z-10 pb-14 pt-40 md:pb-20">
           {e.sample && (
-            <p className="mb-5 inline-flex rounded-full border-2 border-dashed border-gold/70 px-3 py-1 text-[12px] font-bold uppercase tracking-[0.16em] text-gold">
+            <p className="mb-5 inline-flex rounded-full border-2 border-dashed border-gold/70 px-3 py-1 mono text-gold">
               Sample event page · not a real announcement yet
             </p>
           )}

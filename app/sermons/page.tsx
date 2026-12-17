@@ -79,7 +79,7 @@ export default async function SermonsPage({ searchParams }: { searchParams: Prom
             <h2 id="series-h" className="display mb-6 text-[28px]">
               Featured series
             </h2>
-            <ul className="no-scrollbar -mx-[var(--gutter)] flex snap-x gap-4 overflow-x-auto px-[var(--gutter)] pb-2">
+            <ul className="no-scrollbar -mx-[var(--gutter)] flex snap-x gap-4 overflow-x-auto scroll-px-[var(--gutter)] px-[var(--gutter)] pb-2">
               {series.map((x) => (
                 <li key={x.name} className="w-[260px] shrink-0 snap-start">
                   <Link href={`/sermons?series=${encodeURIComponent(x.name)}`} className="group block">
@@ -110,7 +110,7 @@ export default async function SermonsPage({ searchParams }: { searchParams: Prom
           </Suspense>
 
           {slice.length ? (
-            <ul className="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <ul className="mt-10 grid grid-cols-2 gap-x-3 gap-y-7 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-3 xl:grid-cols-4">
               {slice.map((s, i) => (
                 <li key={s.id}>
                   <SermonCard

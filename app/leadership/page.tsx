@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Opener } from "@/components/v2/Bits";
 import { QuoteBand } from "@/components/home/QuoteBand";
 import { Icon } from "@/components/ui";
-import { branches } from "@/content/branches";
+import { branchesAZ, branchTitle } from "@/content/branches";
 import { networkLeaders, setMan } from "@/content/words";
 import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
@@ -16,7 +16,6 @@ export const metadata = pageMetadata({
 });
 
 export default function LeadershipPage() {
-  const withTeams = [...branches].sort((a, b) => a.city.localeCompare(b.city));
   return (
     <>
       <Opener
@@ -93,32 +92,33 @@ export default function LeadershipPage() {
       {/* Branch teams */}
       <section aria-labelledby="teams-h" className="py-20 md:py-28">
         <div className="wrap">
-          <h2 id="teams-h" className="display mb-12 text-[clamp(44px,6.4vw,96px)]">
+          <h2 id="teams-h" className="display mb-12 text-[clamp(44px,6.4vw,96px)] md:mb-16">
             Branch <span className="text-accent">teams</span>
           </h2>
-          <div className="space-y-14">
-            {withTeams.map((b) => (
-              <div key={b.slug} className="grid gap-6 border-t border-ink/15 pt-6 md:grid-cols-[220px_1fr]">
-                <div>
-                  <Link href={`/branches/${b.slug}`} className="display text-[30px] hover:text-accent">
-                    {b.city}
+          <ul className="grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 md:gap-x-6 md:gap-y-14 lg:grid-cols-4 xl:grid-cols-5">
+            {branchesAZ.flatMap((b) =>
+              b.leaders.map((l) => (
+                <li key={`${b.slug}-${l.name}`} className="bw-hover">
+                  <Link href={`/branches/${b.slug}`} className="group block">
+                    <span className="relative block aspect-[4/5] overflow-hidden bg-surface-alt">
+                      {l.photo && (
+                        <Image
+                          src={l.photo}
+                          alt=""
+                          fill
+                          sizes="(min-width: 1280px) 18vw, (min-width: 1024px) 23vw, (min-width: 640px) 30vw, 45vw"
+                          className="bw object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
+                        />
+                      )}
+                    </span>
+                    <span className="display mt-4 block text-[clamp(19px,1.9vw,26px)] leading-none transition-colors group-hover:text-accent">{branchTitle(b)}</span>
+                    <span className="mt-2 block font-semibold leading-tight">{l.name}</span>
+                    <span className="mt-1 block text-[14px] leading-snug text-muted">{l.title}</span>
                   </Link>
-                  <p className="mono mt-1 text-muted">{b.shortName}</p>
-                </div>
-                <ul className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 lg:grid-cols-5">
-                  {b.leaders.map((l) => (
-                    <li key={l.name} className="bw-hover">
-                      <div className="relative aspect-[4/5] overflow-hidden bg-surface-alt">
-                        {l.photo && <Image src={l.photo} alt={l.name} fill sizes="(min-width: 1024px) 15vw, 45vw" className="bw object-cover object-top" />}
-                      </div>
-                      <p className="mt-3 font-semibold leading-tight">{l.name}</p>
-                      <p className="mono mt-1 text-muted">{l.title}</p>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
+                </li>
+              )),
+            )}
+          </ul>
         </div>
       </section>
     </>

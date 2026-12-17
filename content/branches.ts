@@ -100,15 +100,20 @@ export function getBranch(slug: string) {
   return branches.find((b) => b.slug === slug);
 }
 
+/** The name people look for: "Boston", "Houston", "Dallas" (not the suburb the building is in). */
+export function branchTitle(b: Pick<Branch, "shortName">) {
+  return b.shortName.replace(/^RCN /, "");
+}
+
+/** Branches A–Z by that name: the order used in every list. */
+export const branchesAZ = [...branches].sort((a, z) => branchTitle(a).localeCompare(branchTitle(z)));
+
 /** Short aliases from the client brief (/boston, /florida) → canonical branch routes. */
 export const branchAliases: Record<string, string> = {
   boston: "boston",
   florida: "orlando-florida",
   orlando: "orlando-florida",
 };
-
-/** The two showcase branches lead every list. */
-export const featuredSlugs = ["boston", "orlando-florida"];
 
 export function distanceKm(a: { lat: number; lng: number }, b: { lat: number; lng: number }) {
   const R = 6371;

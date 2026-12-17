@@ -9,6 +9,7 @@ import { ExpandingReel } from "@/components/v2/ExpandingReel";
 import { FilmStrip } from "@/components/v2/FilmStrip";
 import { HeroPointer, HeroTile, HeroTileImage, Seal } from "@/components/v2/HeroMotion";
 import { LocationsStory } from "@/components/v2/LocationsStory";
+import { ButtonLink } from "@/components/ui";
 import { OtherBranches } from "@/components/layout/OtherBranches";
 import { instruments } from "@/content/words";
 import { filmStrip, more } from "@/content/photos";
@@ -39,30 +40,28 @@ export default async function Home() {
       {/* 1 · Hero: the headline among floating frames of real RCN gatherings (photos + live loops).
           Frames wipe open in sequence, drift at different speeds on scroll, and shift with the
           pointer. Video frames sit clear of the inverting headline letters (cheap to composite). */}
-      <HeroPointer className="relative overflow-hidden pb-14 pt-28 md:min-h-[100svh] md:pb-16 md:pt-[172px]">
+      <HeroPointer className="relative overflow-hidden pb-14 pt-28 md:min-h-[max(100svh,820px)] md:pb-16 md:pt-[172px]">
         <div aria-hidden className="pointer-events-none absolute inset-0 hidden md:block">
-          <HeroTile src={more.moWorshipHall.src} priority sizes="15vw" className="right-[31%] top-[13%] h-[19%] w-[14%]" k={0.22} z={-14} d={150} />
-          <HeroTile src={more.moPraying.src} sizes="12vw" className="left-[-1.5%] top-[47%] h-[21%] w-[11%]" k={0.3} z={18} d={350} />
+          <HeroTile src={more.moWorshipHall.src} priority sizes="15vw" className="right-[31%] top-[11%] h-[17%] w-[14%]" k={0.22} z={-14} d={150} />
+          <HeroTile src={more.moPraying.src} sizes="12vw" className="max-xl:hidden left-[-1.5%] top-[47%] h-[21%] w-[11%]" k={0.3} z={18} d={350} />
           <HeroTile src={more.moChoirLights.src} sizes="9vw" className="right-[21.5%] top-[10%] h-[8.5%] w-[7.5%]" k={0.12} z={8} d={500} />
           <HeroTile src={more.mgPreach.src} sizes="8vw" className="right-[2.5%] top-[11%] h-[16%] w-[7.5%]" k={0.16} z={-10} d={650} />
           <HeroTile video="band" className="bottom-[4%] right-[var(--gutter)] h-[19%] w-[17%]" k={0.08} z={12} d={800} />
-          <HeroTile video="worship" className="bottom-[3%] left-[43%] h-[17%] w-[13%]" k={0.2} z={-16} d={950} />
+          <HeroTile video="worship" className="bottom-[3%] left-[43%] max-xl:hidden h-[17%] w-[13%]" k={0.2} z={-16} d={950} />
           <HeroTile src={more.houChoir.src} sizes="9vw" className="right-[11%] top-[10%] h-[11%] w-[7%]" k={0.34} z={22} d={1100} />
           <Seal className="absolute bottom-[5%] left-[60%] h-[140px] w-[140px] text-ink" />
         </div>
 
         <div className="wrap relative">
-          <h1 className="display max-w-[14ch] text-[clamp(48px,8.4vw,140px)] leading-[0.86]">
+          <h1 className="display max-w-[14ch] text-[clamp(48px,7.8vw,112px)] leading-[0.86]">
             <Kinetic text="Striving for the rebirth of apostolic Christianity." accent={["apostolic"]} blend />
           </h1>
 
           <div className="mt-10 md:mt-12">
             <div>
               <p className="max-w-md text-lg text-ink/80 md:text-xl">{site.intro}</p>
-              <div className="mt-7 flex flex-wrap gap-x-6 gap-y-3">
-                <Link href="/visit" className="mono-link">
-                  Plan your visit
-                </Link>
+              <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
+                <ButtonLink href="/visit">Plan your visit</ButtonLink>
                 <Link href="/online" className="mono-link">
                   Join online
                 </Link>
@@ -107,12 +106,10 @@ export default async function Home() {
         <p className="display max-w-[15ch] text-[clamp(44px,8vw,128px)] leading-[0.86]">
           One family. <span className="text-accent">Many cities.</span>
         </p>
-        <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-white">
-          <Link href="/visit" className="mono-link">
-            Plan your visit
-          </Link>
-          <Link href="/locations" className="mono-link">
-            Find a branch
+        <div className="on-night mt-8 flex flex-wrap items-center gap-x-6 gap-y-4 text-white">
+          <ButtonLink href="/locations">Find a branch</ButtonLink>
+          <Link href="/about-us" className="mono-link">
+            Who we are
           </Link>
         </div>
       </ExpandingReel>
@@ -180,10 +177,8 @@ export default async function Home() {
                 <span className="text-accent">branch.</span>
               </h2>
             </div>
-            <div className="flex flex-wrap gap-x-6 gap-y-3">
-              <Link href="/locations" className="mono-link">
-                Find the nearest
-              </Link>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+              <ButtonLink href="/locations">Find the nearest</ButtonLink>
               <OtherBranches className="mono-link">Other branches</OtherBranches>
             </div>
           </div>

@@ -56,7 +56,7 @@ type TileProps = {
 export function HeroTile({ className, k = 0.1, z = 10, d = 0, src, video, sizes = "16vw", priority }: TileProps) {
   return (
     <div className={`drift absolute ${className}`} style={{ ["--k" as string]: k }}>
-      <div className="parallax h-full w-full" style={{ ["--z" as string]: z }}>
+      <div className="depth h-full w-full" style={{ ["--z" as string]: z }}>
         <div className="tile-in relative h-full w-full overflow-hidden rounded-[4px]" style={{ ["--d" as string]: `${d}ms` }}>
           <div className="absolute inset-0">
             {video ? (
@@ -86,7 +86,7 @@ export function Seal({ className = "" }: { className?: string }) {
         </text>
       </svg>
       <div className="absolute inset-0 grid place-items-center">
-        <RcnMark className="h-[38%] w-auto" />
+        <RcnMark className="h-[52px] w-auto" />
       </div>
       </div>
     </div>

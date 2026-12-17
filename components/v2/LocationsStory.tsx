@@ -2,18 +2,14 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { branches, featuredSlugs } from "@/content/branches";
+import { branchesAZ as ordered, branchTitle } from "@/content/branches";
 import { NetworkMap } from "@/components/map/NetworkMap";
 import { NextLabel } from "@/components/branch/NextGathering";
-
-const ordered = [...branches].sort(
-  (a, b) => Number(featuredSlugs.includes(b.slug)) - Number(featuredSlugs.includes(a.slug)) || a.name.localeCompare(b.name),
-);
 
 /**
  * The locations story: the map stays pinned while the branches scroll past; whichever branch is
  * in the middle of the screen lights up on the map (its pin, its line from headquarters). One
- * row per branch, big city names, next gathering, straight to the page. Hovering also works.
+ * row per branch, big branch names, next gathering, straight to the page. Hovering also works.
  */
 export function LocationsStory() {
   const [active, setActive] = useState<string>(ordered[0].slug);
@@ -33,7 +29,7 @@ export function LocationsStory() {
     return () => io.disconnect();
   }, []);
 
-  const current = branches.find((b) => b.slug === active)!;
+  const current = ordered.find((b) => b.slug === active)!;
 
   return (
     <div className="grid gap-8 lg:grid-cols-[1.25fr_1fr] lg:gap-14">
@@ -53,9 +49,9 @@ export function LocationsStory() {
               <Link href={`/branches/${b.slug}`} className="group grid grid-cols-[auto_1fr_auto] items-baseline gap-x-5 py-6 md:py-8" onFocus={() => setActive(b.slug)}>
                 <span className={`mono transition-colors ${on ? "text-accent" : "text-muted"}`}>{String(i + 1).padStart(2, "0")}</span>
                 <span>
-                  <span className={`display block text-[clamp(30px,3.6vw,54px)] transition-colors duration-300 ${on ? "text-ink" : "text-ink/35"}`}>{b.city}</span>
+                  <span className={`display block text-[clamp(30px,3.6vw,54px)] transition-colors duration-300 ${on ? "text-ink" : "text-ink/40"}`}>{branchTitle(b)}</span>
                   <span className={`mt-2 block text-[15px] transition-colors ${on ? "text-ink/80" : "text-muted"}`}>
-                    {b.shortName}
+                    {b.city}, {b.region}
                     {b.isHQ ? " · Headquarters" : ""} · <NextLabel slug={b.slug} />
                   </span>
                 </span>

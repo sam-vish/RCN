@@ -68,10 +68,10 @@ export function Instruments({ items }: { items: Instrument[] }) {
               ))}
             </ol>
             {/* Phones: compact tabs */}
-            <ol className="mt-5 grid grid-cols-3 gap-3 md:hidden">
+            <ol className="mt-5 grid grid-cols-[auto_auto_auto] justify-between gap-3 md:hidden">
               {items.map((it, i) => (
                 <li key={it.label} data-on={i === active} className="group" style={{ ["--i" as string]: i }}>
-                  <p className="mono truncate text-[11px] text-ink/35 transition-colors duration-500 group-data-[on=true]:text-ink">
+                  <p className="mono whitespace-nowrap !text-[11px] !tracking-normal text-ink/35 transition-colors duration-500 group-data-[on=true]:text-ink">
                     <span className="text-accent">{String(i + 1).padStart(2, "0")}</span> {it.label}
                   </p>
                   <div className="mt-2 h-px overflow-hidden bg-ink/10">

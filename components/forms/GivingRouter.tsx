@@ -18,7 +18,7 @@ export function GivingRouter({ initial }: { initial?: string }) {
 
   return (
     <div className="rounded-3xl border border-line bg-surface p-6 md:p-10">
-      <label htmlFor="designation" className="text-[13px] font-bold uppercase tracking-[0.18em] text-muted">
+      <label htmlFor="designation" className="mono text-muted">
         I&apos;d like to give to
       </label>
       <div className="relative mt-3">

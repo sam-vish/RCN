@@ -1,4 +1,5 @@
-import { ButtonLink, EmptyState, PageHeader } from "@/components/ui";
+import { ButtonLink, PageHeader, Pending } from "@/components/ui";
+import { galleryGroups } from "@/content/photos";
 import { getAlbums } from "@/lib/published";
 import { pageMetadata } from "@/lib/seo";
 import { Lightbox } from "@/components/motion/Lightbox";
@@ -16,7 +17,7 @@ export default async function GalleryPage() {
   const albums = await getAlbums();
   return (
     <>
-      <PageHeader kicker="Gallery" title="Moments from our gatherings." intro="Recap photos and video from RCN North America conferences and national events, curated by our media team." />
+      <PageHeader kicker="Gallery" title="Moments from our gatherings" intro="Faces and rooms from RCN conferences and branches across North America. Open any photo to see it in full colour." />
       <section className="py-14 md:py-20">
         <div className="wrap">
           {albums.length ? (
@@ -30,29 +31,21 @@ export default async function GalleryPage() {
               ))}
             </div>
           ) : (
-            <>
-              <EmptyState icon="photo" title="New galleries coming soon" body="Our media team is preparing recaps from recent RCN gatherings. Photos and video will appear here as they are published.">
-                <div className="flex flex-wrap gap-3">
-                  <ButtonLink href="/events">See upcoming events</ButtonLink>
-                  <ButtonLink href="/locations" variant="ghost">
-                    Find a gathering
-                  </ButtonLink>
-                </div>
-              </EmptyState>
-              <div className="mt-10">
-                <p className="mb-4 text-[13px] font-bold uppercase tracking-[0.18em] text-muted">Already on the site</p>
-                <Lightbox
-                  items={[
-                    { src: "/images/gatherings/congregation-worship-night.jpg", alt: "Congregation in worship at an RCN gathering" },
-                    { src: "/images/gatherings/apostolic-prayer-ministry.jpg", alt: "Prayer ministry at the Partners Conference" },
-                    { src: "/images/gatherings/worship-team-stage-ministry.jpg", alt: "Worship team ministering" },
-                    { src: "/images/gatherings/partners-conference-celebration.jpg", alt: "Celebration at the Partners Conference" },
-                    { src: "/images/gatherings/congregation-listening-moment.jpg", alt: "Congregation listening to the Word" },
-                  ]}
-                />
-                <p className="mt-3 text-[12px] text-muted">These five photos are from the current rcnnorthamerica.com.</p>
+            <div className="space-y-20 md:space-y-28">
+              {galleryGroups.map((g) => (
+                <section key={g.title} aria-label={g.title}>
+                  <div className="flex items-baseline justify-between gap-6 border-t border-ink/20 pt-5">
+                    <h2 className="display text-[clamp(30px,4.4vw,64px)]">{g.title}</h2>
+                    <p className="mono shrink-0 text-muted">{g.photos.length} photos</p>
+                  </div>
+                  <Lightbox items={g.photos} />
+                </section>
+              ))}
+              <div className="flex flex-wrap items-center gap-4">
+                <ButtonLink href="/locations">Come to a gathering</ButtonLink>
+                <Pending>Stills are from RCN&apos;s own livestreams and website. Swap for the media team&apos;s photos when they arrive.</Pending>
               </div>
-            </>
+            </div>
           )}
         </div>
       </section>

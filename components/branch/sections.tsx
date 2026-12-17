@@ -33,13 +33,13 @@ export function BranchSection({
 }) {
   const bg = tone === "night" ? "on-night bg-night text-on-night" : tone === "alt" ? "bg-surface-alt" : "";
   return (
-    <section id={id} aria-labelledby={`${id}-h`} className={`scroll-mt-36 py-20 md:py-28 ${bg} ${className}`}>
+    <section id={id} aria-labelledby={`${id}-h`} className={`scroll-mt-36 py-16 md:py-24 ${bg} ${className}`}>
       <div className="wrap">
         <div className="reveal mb-10 max-w-3xl md:mb-14">
           <p className="eyebrow mb-4" style={tone === "night" ? undefined : { color: "var(--branch-ink, var(--accent-ink))" }}>
             {eyebrow}
           </p>
-          <h2 id={`${id}-h`} className="display text-[clamp(30px,3.9vw,50px)]">
+          <h2 id={`${id}-h`} className="display text-[clamp(38px,5.4vw,80px)]">
             {title}
           </h2>
           {intro && <div className={`mt-4 text-lg ${tone === "night" ? "text-on-night-muted" : "text-muted"}`}>{intro}</div>}
@@ -131,27 +131,25 @@ export function LeaderGrid({ branch }: { branch: Branch }) {
       <figure className="reveal">
         <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-surface-alt">
           {lead.photo ? (
-            <Image src={lead.photo} alt={lead.name} fill sizes="(min-width: 1024px) 420px, 92vw" className="object-cover object-top" />
+            <Image src={lead.photo} alt={lead.name} fill sizes="(min-width: 1024px) 420px, 92vw" className="bw object-cover object-top" />
           ) : (
             <PlaceholderMedia label="Portrait coming soon" className="h-full" />
           )}
           <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-night/85 to-transparent p-6 pt-20 text-on-night">
-            <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-gold">{lead.title}</p>
+            <p className="mono text-gold">{lead.title}</p>
             <p className="display mt-1 text-[30px]">{lead.name}</p>
           </div>
         </div>
       </figure>
       {team.length > 0 ? (
-        <ul className="grid content-start gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <ul className="grid grid-cols-2 content-start gap-x-4 gap-y-8 sm:grid-cols-3">
           {team.map((l, i) => (
-            <li key={l.name} className="reveal flex items-center gap-4 rounded-2xl border border-line bg-surface p-3" style={{ ["--d" as string]: `${i * 60}ms` }}>
-              <span className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-surface-alt">
-                {l.photo && <Image src={l.photo} alt={l.name} fill sizes="80px" className="object-cover object-top" />}
+            <li key={l.name} className="reveal" style={{ ["--d" as string]: `${i * 60}ms` }}>
+              <span className="relative block aspect-[4/5] overflow-hidden bg-surface-alt">
+                {l.photo && <Image src={l.photo} alt={l.name} fill sizes="(min-width: 1024px) 17vw, 45vw" className="bw object-cover object-top" />}
               </span>
-              <span>
-                <span className="block font-semibold leading-tight">{l.name}</span>
-                <span className="block text-[14px] text-muted">{l.title}</span>
-              </span>
+              <span className="mt-3 block font-semibold leading-tight">{l.name}</span>
+              <span className="mt-0.5 block text-[14px] text-muted">{l.title}</span>
             </li>
           ))}
         </ul>
@@ -161,7 +159,7 @@ export function LeaderGrid({ branch }: { branch: Branch }) {
             Led locally, <em style={{ color: "var(--branch-ink, var(--accent-ink))" }}>connected nationally.</em>
           </p>
           <p className="mt-3 max-w-lg text-muted">
-            {branch.shortName} is one of thirteen RCN branches across North America, under the Lead Pastor of RCN North America, Reverend Philip Gbir, and the Set Man of
+            {branch.shortName} is one of the RCN branches across North America, under the Lead Pastor of RCN North America, Reverend Philip Gbir, and the Set Man of
             Remnant Christian Network, Apostle Arome Osayi.
           </p>
           <PlaceholderMedia label="Branch team photos coming soon" className="mt-6 min-h-[140px]" />

@@ -5,7 +5,7 @@ import { OtherBranches } from "@/components/layout/OtherBranches";
 import { BranchFinder } from "@/components/map/BranchFinder";
 import { NextLabel } from "@/components/branch/NextGathering";
 import { Pending } from "@/components/ui";
-import { branches, featuredSlugs } from "@/content/branches";
+import { branchesAZ, branchTitle } from "@/content/branches";
 import { defaultWhatToExpect } from "@/content/words";
 import { photos } from "@/content/photos";
 import { pageMetadata } from "@/lib/seo";
@@ -30,12 +30,8 @@ const faq = [
     a: "Children are welcome in every gathering. Some branches run a kids' ministry (RCN Orlando has rooms for newborns to 15); ask your branch when you plan your visit.",
   },
   { q: "Can I watch online first?", a: "Yes. Over a thousand messages from Apostle Arome Osayi are free on YouTube, and several branches stream their services." },
-  { q: "Can I let you know I'm coming?", a: "Please do. Pick your branch below and use Plan my visit: we'll email you the address, the time and what to expect, and someone will look out for you." },
+  { q: "Can I let you know I'm coming?", a: "Please do. Pick your branch above and use Plan my visit: we'll email you the address, the time and what to expect, and someone will look out for you." },
 ];
-
-const ordered = [...branches].sort(
-  (a, b) => Number(featuredSlugs.includes(b.slug)) - Number(featuredSlugs.includes(a.slug)) || a.city.localeCompare(b.city),
-);
 
 export default function VisitPage() {
   return (
@@ -83,24 +79,28 @@ export default function VisitPage() {
             </div>
           </div>
           <ol className="mt-12 border-t border-ink/15">
-            {ordered.map((b) => (
+            {branchesAZ.map((b) => (
               <li key={b.slug} className="border-b border-ink/15">
-                <div className="grid items-baseline gap-x-6 gap-y-2 py-5 md:grid-cols-[1fr_auto]">
+                <div className="grid items-center gap-x-6 gap-y-2 py-5 md:grid-cols-[1fr_auto]">
                   <div>
                     <Link href={`/branches/${b.slug}`} className="display text-[clamp(28px,3.2vw,46px)] hover:text-accent">
-                      {b.city}
+                      {branchTitle(b)}
                     </Link>
                     <p className="mt-1 text-[15px] text-muted">
-                      {b.shortName}
+                      {b.city}, {b.region}
                       {b.isHQ ? " · Headquarters" : ""} · <NextLabel slug={b.slug} />
                     </p>
                   </div>
-                  <div className="flex flex-wrap gap-x-6 gap-y-2">
-                    <Link href={`/branches/${b.slug}/visit`} className="mono-link">
-                      Plan my visit
-                    </Link>
-                    <Link href={`/branches/${b.slug}`} className="mono-link">
+                  <div className="flex flex-wrap items-center gap-x-6 gap-y-2 max-md:mt-2">
+                    <Link href={`/branches/${b.slug}`} className="mono-link order-2 md:order-1" aria-label={`Branch page: ${b.shortName}`}>
                       Branch page
+                    </Link>
+                    <Link
+                      href={`/branches/${b.slug}/visit`}
+                      aria-label={`Plan my visit to ${b.shortName}`}
+                      className="order-1 inline-flex h-11 items-center rounded-full border border-ink/25 px-5 text-[15px] font-semibold transition-colors hover:border-accent-btn hover:bg-accent-btn hover:text-white md:order-2"
+                    >
+                      Plan my visit
                     </Link>
                   </div>
                 </div>

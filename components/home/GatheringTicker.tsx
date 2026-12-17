@@ -19,7 +19,7 @@ export function GatheringTicker() {
   return (
     <section aria-label="Next gatherings across the network" className="ticker relative overflow-hidden border-y border-line bg-surface">
       <div className="flex items-stretch">
-        <p className="relative z-10 flex shrink-0 items-center gap-2 bg-ink px-4 text-[12px] font-bold uppercase tracking-[0.18em] text-on-night md:px-6">
+        <p className="relative z-10 flex shrink-0 items-center gap-2 bg-ink px-4 mono text-on-night md:px-6">
           <span className="live-dot h-2 w-2 rounded-full bg-accent" aria-hidden />
           This week
         </p>

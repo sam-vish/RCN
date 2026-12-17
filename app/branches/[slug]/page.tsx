@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -52,7 +53,13 @@ export default async function BranchPage({ params }: { params: Promise<{ slug: s
   const branchEvents = events.filter((e) => e.branch === b.slug);
   const nearby = nearbyBranches(b, 3);
   const expect = ext.whatToExpect ?? defaultWhatToExpect;
-  const accentStyle = ext.accent ? { ["--branch" as string]: ext.accent, ["--branch-ink" as string]: ext.accent } : {};
+  // A branch with its own colour uses it for every accent on its page (one accent per page, never two).
+  const ink = `color-mix(in srgb, ${ext.accent} 88%, black)`;
+  const accentStyle = (
+    ext.accent
+      ? { "--branch": ext.accent, "--branch-ink": ink, "--accent-btn": ext.accent, "--accent-ink": ink, "--accent-deep": `color-mix(in srgb, ${ext.accent} 80%, black)` }
+      : {}
+  ) as CSSProperties;
   const sig = ext.signature;
 
   const nav = [
@@ -75,12 +82,13 @@ export default async function BranchPage({ params }: { params: Promise<{ slug: s
       {/* 1 · Hero */}
       <section className="on-night relative flex min-h-[92svh] items-end overflow-hidden bg-night text-on-night">
         {ext.heroVideo ? (
-          <div className="parallax absolute inset-0">
-            <LoopVideo name={ext.heroVideo} priority className="absolute inset-0" />
+          <div className="parallax bw-media absolute inset-0">
+            {/* Slightly enlarged from the bottom edge: crops the lyric line off the top of livestream footage. */}
+            <LoopVideo name={ext.heroVideo} priority className="absolute inset-0 origin-bottom scale-[1.14]" />
           </div>
         ) : ext.heroImage ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={ext.heroImage} alt="" fetchPriority="high" className="parallax absolute inset-0 h-full w-full object-cover" />
+          <img src={ext.heroImage} alt="" fetchPriority="high" className="parallax bw absolute inset-0 h-full w-full object-cover" />
         ) : (
           <div className="absolute inset-0">
             <div aria-hidden className="absolute inset-0 opacity-70" style={{ background: "radial-gradient(70% 60% at 70% 30%, rgba(223,101,38,0.35), transparent), radial-gradient(50% 50% at 10% 90%, rgba(200,146,95,0.25), transparent)" }} />
@@ -91,7 +99,7 @@ export default async function BranchPage({ params }: { params: Promise<{ slug: s
             </div>
           </div>
         )}
-        <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-night/95 via-night/40 to-night/5" />
+        <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-night/95 via-night/50 to-night/25" />
         <div className="wrap relative z-10 pb-14 pt-36 md:pb-20">
           <nav aria-label="Breadcrumb" className="rise mb-6 text-[13px] text-on-night/70">
             <Link href="/locations" className="hover:text-white">
@@ -138,7 +146,7 @@ export default async function BranchPage({ params }: { params: Promise<{ slug: s
       {/* Signature gathering (Orlando's 7 Hours) */}
       {sig && (
         <section id="gathering" aria-labelledby="gathering-h" className="on-night relative scroll-mt-36 overflow-hidden bg-night py-20 text-on-night md:py-28">
-          {ext.heroVideo && <LoopVideo name={ext.heroVideo} className="absolute inset-0 opacity-35" />}
+          {ext.heroVideo && <LoopVideo name={ext.heroVideo} className="bw-media absolute inset-0 opacity-35" />}
           <div aria-hidden className="absolute inset-0 bg-gradient-to-br from-night via-night/90 to-night/60" />
           <div className="wrap relative grid gap-12 lg:grid-cols-[1fr_1.05fr] lg:items-center">
             <div className="reveal">
@@ -174,7 +182,7 @@ export default async function BranchPage({ params }: { params: Promise<{ slug: s
               {sig.confirm && <Pending tone="night" className="mt-6">{sig.confirm}</Pending>}
             </div>
             <div className="reveal" style={{ ["--d" as string]: "120ms" }}>
-              <p className="mb-4 text-[13px] font-bold uppercase tracking-[0.18em] text-on-night/70">Countdown to the next gathering</p>
+              <p className="mb-4 mono text-on-night/70">Countdown to the next gathering</p>
               <Countdown slug={b.slug} title={sig.meetingTitle} />
             </div>
           </div>
@@ -187,7 +195,7 @@ export default async function BranchPage({ params }: { params: Promise<{ slug: s
           <ul className="grid gap-4 md:grid-cols-3">
             {ext.weeklyClasses.items.map((c, i) => (
               <li key={c.title} className="reveal flex flex-col rounded-3xl border border-line bg-surface p-7" style={{ ["--d" as string]: `${i * 80}ms` }}>
-                <p className="text-[13px] font-bold uppercase tracking-[0.18em] text-muted">{c.day}</p>
+                <p className="mono text-muted">{c.day}</p>
                 <p className="display mt-2 text-[34px]" style={{ color: "var(--branch-ink)" }}>
                   {c.title}
                 </p>
@@ -243,7 +251,7 @@ export default async function BranchPage({ params }: { params: Promise<{ slug: s
         <div className="grid gap-6 lg:grid-cols-[1fr_1.4fr]">
           <div className="reveal flex flex-col gap-5 rounded-3xl border border-line bg-surface p-7">
             <div>
-              <p className="text-[13px] font-bold uppercase tracking-[0.18em] text-muted">Address</p>
+              <p className="mono text-muted">Address</p>
               <p className="mt-2 text-[20px] font-semibold leading-snug">{b.address}</p>
               <p className="text-muted">
                 {b.city}, {b.region}, {b.country}
@@ -257,7 +265,7 @@ export default async function BranchPage({ params }: { params: Promise<{ slug: s
             </div>
             {ext.parking && (
               <div className="rounded-2xl bg-surface-alt p-5">
-                <p className="mb-3 text-[13px] font-bold uppercase tracking-[0.18em] text-muted">Getting here</p>
+                <p className="mb-3 mono text-muted">Getting here</p>
                 <ul className="space-y-3 text-[15px]">
                   {ext.parking.lines.map((l, i) => (
                     <li key={l} className="flex gap-3">
@@ -293,7 +301,7 @@ export default async function BranchPage({ params }: { params: Promise<{ slug: s
             {branchEvents.map((e) => (
               <li key={e.slug}>
                 <Link href={`/events/${e.slug}`} className="block rounded-3xl border border-line bg-surface p-7 hover:border-line-strong">
-                  <p className="text-[13px] font-bold uppercase tracking-[0.16em] text-muted">{formatEventDate(e)}</p>
+                  <p className="mono text-muted">{formatEventDate(e)}</p>
                   <p className="display mt-2 text-[27px]">{e.title}</p>
                 </Link>
               </li>
@@ -322,7 +330,7 @@ export default async function BranchPage({ params }: { params: Promise<{ slug: s
       >
         {sermons.length ? (
           <>
-            <ul className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="grid grid-cols-2 gap-x-3 gap-y-7 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-3">
               {sermons.map((s) => (
                 <li key={s.id}>
                   <SermonCard s={{ id: s.id, title: s.title, speaker: s.speaker, date: formatDate(s.date), duration: formatDuration(s.duration), tag: s.series }} />
@@ -349,8 +357,7 @@ export default async function BranchPage({ params }: { params: Promise<{ slug: s
           <div className="grid gap-6 lg:grid-cols-[1fr_1.3fr]">
             {ext.kids && (
               <div className="reveal relative overflow-hidden rounded-3xl bg-ink p-8 text-on-night">
-                <div aria-hidden className="absolute -right-16 -top-16 h-56 w-56 rounded-full opacity-40 blur-2xl" style={{ background: "var(--branch)" }} />
-                <p className="relative text-[13px] font-bold uppercase tracking-[0.18em] text-gold">Kids</p>
+                <p className="relative mono text-gold">Kids</p>
                 <p className="display relative mt-3 text-[36px] leading-none">{ext.kids.title}</p>
                 <ul className="relative mt-6 space-y-3">
                   {ext.kids.points.map((p) => (
@@ -366,7 +373,7 @@ export default async function BranchPage({ params }: { params: Promise<{ slug: s
             )}
             {ext.serveDepartments && (
               <div className="reveal rounded-3xl border border-line bg-surface p-7 md:p-9">
-                <p className="text-[13px] font-bold uppercase tracking-[0.18em] text-muted">Serve</p>
+                <p className="mono text-muted">Serve</p>
                 <p className="display mt-2 text-[31px] leading-none">Join a department</p>
                 <ul className="mt-5 flex flex-wrap gap-2">
                   {ext.serveDepartments.map((d) => (
@@ -414,14 +421,13 @@ export default async function BranchPage({ params }: { params: Promise<{ slug: s
             <p className="eyebrow mb-3" style={{ color: "var(--branch-ink, var(--accent-ink))" }}>
               Prayer &amp; contact
             </p>
-            <h2 className="display text-[34px]">Write to {b.shortName}</h2>
+            <h2 className="display text-[clamp(30px,3.4vw,48px)]">Write to {b.shortName}</h2>
             <p className="mt-2 mb-7 text-muted">Questions, prayer needs, anything. It goes straight to the branch team.</p>
             <ContactForm branch={b.slug} />
           </div>
           <div className="reveal on-night relative flex flex-col overflow-hidden rounded-3xl bg-night p-7 text-on-night md:p-10" style={{ ["--d" as string]: "100ms" }}>
-            <div aria-hidden className="absolute -bottom-24 -right-24 h-72 w-72 rounded-full opacity-50 blur-3xl" style={{ background: "var(--branch)" }} />
             <p className="eyebrow relative mb-3">Give</p>
-            <h2 className="display relative text-[34px] leading-none">Partner with {b.shortName}</h2>
+            <h2 className="display relative text-[clamp(30px,3.4vw,48px)]">Partner with {b.shortName}</h2>
             <p className="relative mt-3 text-on-night-muted">Give to this branch or to RCN North America. Every branch has its own giving page.</p>
             <div className="relative mt-auto flex flex-col gap-3 pt-8">
               <ButtonLink href={`/giving?branch=${b.slug}`} variant="white">
@@ -444,10 +450,10 @@ export default async function BranchPage({ params }: { params: Promise<{ slug: s
       <section aria-labelledby="nearby-h" className="border-t border-line bg-surface-alt py-16">
         <div className="wrap">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-            <h2 id="nearby-h" className="display text-[28px]">
+            <h2 id="nearby-h" className="display text-[clamp(28px,3.4vw,48px)]">
               Other branches nearby
             </h2>
-            <TextLink href="/locations">All 13 locations</TextLink>
+            <TextLink href="/locations">All locations</TextLink>
           </div>
           <NearbyStrip items={nearby} />
         </div>

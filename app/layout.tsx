@@ -40,7 +40,7 @@ const text = Source_Sans_3({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: `${site.name} | Remnant Christian Network`, template: `%s | ${site.name}` },
-  description: `${site.tagline} ${site.intro} Find an apostolic church near you: 13 branches across the United States and Canada.`,
+  description: `${site.tagline} ${site.intro} Find an apostolic church near you: branches across the United States and Canada.`,
   applicationName: site.name,
   formatDetection: { telephone: false },
   icons: {

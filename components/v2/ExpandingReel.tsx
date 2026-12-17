@@ -15,7 +15,7 @@ export function ExpandingReel({ video, mobileVideo, label, children }: { video: 
     <section ref={ref} aria-label={label} className="relative h-[230vh]">
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         <div className="reel-frame absolute inset-0 bg-night">
-          <div className="reel-zoom absolute inset-0">
+          <div className="reel-zoom bw-media absolute inset-0">
             <LoopVideo name={video} mobileName={mobileVideo} className="absolute inset-0" />
           </div>
           <div className="absolute inset-0 bg-gradient-to-t from-night/85 via-night/25 to-night/10" />

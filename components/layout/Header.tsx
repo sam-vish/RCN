@@ -29,6 +29,9 @@ const bigNav: { href: string; label: string }[][] = [
 ];
 const bigHrefs = new Set(bigNav.flat().map((n) => n.href));
 
+const pillCls =
+  "fixed bottom-4 left-1/2 z-40 inline-flex h-12 -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-ink px-5 text-[15px] font-semibold text-on-night shadow-[0_12px_30px_-10px_rgba(0,0,0,0.6)] md:hidden";
+
 function Burger({ open }: { open: boolean }) {
   return (
     <svg viewBox="0 0 32 32" className="h-8 w-8 text-accent" aria-hidden>
@@ -45,6 +48,7 @@ export function Header() {
   const path = usePathname() || "/";
   const [scrolled, setScrolled] = useState(false);
   const [menu, setMenu] = useState(false);
+  const [atFooter, setAtFooter] = useState(false);
   const finder = useRef<HTMLDialogElement>(null);
   const sheet = useRef<HTMLDialogElement>(null);
   const burger = useRef<HTMLButtonElement>(null);
@@ -56,6 +60,13 @@ export function Header() {
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
   }, []);
+  useEffect(() => {
+    const footer = document.getElementById("site-footer");
+    if (!footer) return;
+    const io = new IntersectionObserver(([e]) => setAtFooter(e.isIntersecting));
+    io.observe(footer);
+    return () => io.disconnect();
+  }, [path]);
   // Close the menu on navigation (state reset during render, the React-recommended pattern).
   const [lastPath, setLastPath] = useState(path);
   if (path !== lastPath) {
@@ -79,6 +90,7 @@ export function Header() {
 
   const dark = overDark(path) && !scrolled;
   const team = path.startsWith("/team") || path.startsWith("/admin");
+  const branchPage = /^\/branches\/[^/]+$/.test(path);
   const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
   const smallNav = [...primaryNav, ...moreNav].filter((n, i, all) => !bigHrefs.has(n.href) && all.findIndex((m) => m.href === n.href) === i);
 
@@ -207,14 +219,20 @@ export function Header() {
         )}
       </dialog>
 
-      {/* Sticky "Find a branch" pill on phones (PRD §5). */}
-      {!team && !path.startsWith("/locations") && (
+      {/* Sticky pill on phones (PRD §5): "Find a branch", or "Plan a visit" once you're on a branch.
+          Steps aside at the footer and on the visit form, where it would cover links and fields. */}
+      {branchPage && !atFooter && (
+        <Link href={`${path}/visit`} className={pillCls}>
+          Plan a visit
+        </Link>
+      )}
+      {!team && !path.startsWith("/locations") && !path.startsWith("/branches/") && !atFooter && (
         <button
           type="button"
           onClick={() => {
             finder.current?.showModal();
           }}
-          className="fixed bottom-4 left-1/2 z-40 inline-flex h-12 -translate-x-1/2 items-center gap-2 rounded-full bg-ink px-5 text-[15px] font-semibold text-on-night shadow-[0_12px_30px_-10px_rgba(0,0,0,0.6)] md:hidden"
+          className={pillCls}
         >
           <Icon name="pin" className="h-4 w-4 text-accent" />
           Find a branch

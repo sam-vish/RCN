@@ -22,7 +22,7 @@ export function Opener({
       <div className="wrap">
         {kicker && <p className="mono paren mb-6 text-accent-ink">{kicker}</p>}
         <h1 className="display text-[clamp(60px,14vw,220px)] leading-[0.84]">{title}</h1>
-        {sub && <div className="display mt-4 flex flex-wrap justify-between gap-x-6 text-[clamp(20px,2.6vw,38px)]">{sub}</div>}
+        {sub && <div className="display mt-4 flex flex-wrap justify-between gap-x-4 text-[clamp(15px,2.6vw,38px)]">{sub}</div>}
         {tabs && (
           <nav aria-label="On this page" className="mt-8 border-t border-ink/20 pt-5">
             <ul className="mono flex flex-wrap gap-x-8 gap-y-3">
@@ -81,7 +81,7 @@ export function Rows({ items }: { items: { title: string; body?: ReactNode; href
           <>
             <span className="mono text-accent-ink">{String(i + 1).padStart(2, "0")}</span>
             <span className="display text-[clamp(30px,4.4vw,64px)] transition-colors group-hover:text-accent">{x.title}</span>
-            {x.body && <span className="text-muted md:text-right">{x.body}</span>}
+            {x.body && <span className="text-muted">{x.body}</span>}
           </>
         );
         const cls = "group grid items-baseline gap-x-6 gap-y-2 py-6 md:grid-cols-[48px_1fr_minmax(0,380px)] md:py-7";

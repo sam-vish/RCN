@@ -63,9 +63,9 @@ function FLink({ href, label }: L) {
 
 function Col({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <nav aria-label={title} className="border-ink/15 py-8 sm:border-l sm:px-6 sm:py-0 lg:px-7">
+    <nav aria-label={title} className="border-ink/15 sm:border-l sm:px-6 lg:px-7">
       <p className="mono paren mb-5 text-accent-ink">{title}</p>
-      <ul className="space-y-2.5 text-[15px]">{children}</ul>
+      <ul className="space-y-2.5 text-[15px] max-sm:space-y-3.5">{children}</ul>
     </nav>
   );
 }
@@ -79,7 +79,7 @@ const linkCls = "uppercase tracking-[0.02em] text-ink/80 transition-colors hover
 export function Footer() {
   const hq = getBranch(site.hq.slug)!;
   return (
-    <footer className="relative overflow-hidden border-t border-ink/15">
+    <footer id="site-footer" className="relative overflow-hidden border-t border-ink/15">
       {/* Two ways in */}
       <div className="wrap grid border-b border-ink/15 md:grid-cols-2">
         {[
@@ -98,8 +98,8 @@ export function Footer() {
       </div>
 
       {/* Links: one column per job, separated by hairlines (as on a printed programme) */}
-      <div className="wrap grid border-b border-ink/15 py-14 sm:grid-cols-2 sm:gap-y-12 md:py-16 lg:grid-cols-[1.4fr_repeat(5,1fr)]">
-        <div className="pb-8 sm:col-span-2 sm:pr-8 lg:col-span-1 lg:pb-0">
+      <div className="wrap grid grid-cols-2 gap-x-6 gap-y-10 border-b border-ink/15 py-14 sm:gap-x-0 sm:gap-y-12 md:py-16 lg:grid-cols-[1.4fr_repeat(5,1fr)]">
+        <div className="col-span-2 pb-2 sm:pr-8 lg:col-span-1 lg:pb-0">
           <RcnLogo variant="stacked" className="h-20 md:h-24" />
           <figure className="mt-8 max-w-xs">
             <blockquote className="display text-[22px] leading-[1.05]">
@@ -161,11 +161,12 @@ export function Footer() {
         </div>
       </div>
 
-      {/* The name, huge */}
-      <div aria-hidden className="wrap select-none overflow-hidden">
-        <p className="display translate-y-[18%] whitespace-nowrap text-[clamp(64px,17.5vw,272px)] leading-[0.8] text-ink">
-          Remnant
-        </p>
+      {/* The name, huge: sized to the column so it lines up with both margins at any width
+          (the letters measure 5.14em, with 0.074em of space before the R) */}
+      <div aria-hidden className="wrap select-none pt-10 md:pt-14">
+        <div className="@container overflow-hidden">
+          <p className="display -ml-[0.074em] translate-y-[14%] whitespace-nowrap text-[19.4cqw] leading-[0.8] text-ink">Remnant</p>
+        </div>
       </div>
       <div className="relative z-10 border-t border-ink/15 bg-bg">
         <div className="wrap flex flex-col gap-3 py-5 text-[13px] text-muted md:flex-row md:items-center md:justify-between">

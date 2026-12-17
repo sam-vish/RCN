@@ -67,7 +67,7 @@ export function BranchLockup({
         <br />
         Network
         <br />
-        <span style={{ color: accent }} className="font-bold">
+        <span style={{ color: accent && tone === "night" ? `color-mix(in srgb, ${accent} 55%, white)` : accent }} className="font-bold">
           {word}
         </span>
       </span>

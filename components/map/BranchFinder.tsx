@@ -80,7 +80,7 @@ export function BranchFinder({ compact = false, autoFocus = false, tone = "light
       {shown.length > 0 && (
         <ul className={`mt-3 overflow-hidden rounded-2xl border ${night ? "border-on-night/15 bg-night/80 backdrop-blur-md" : "border-line bg-surface"}`}>
           {s.origin && (
-            <li className={`px-5 pt-3 text-[12px] font-bold uppercase tracking-[0.16em] ${night ? "text-gold" : "text-accent-ink"}`}>
+            <li className={`px-5 pt-3 mono ${night ? "text-gold" : "text-accent-ink"}`}>
               Nearest to {s.origin.label}
             </li>
           )}

@@ -115,3 +115,19 @@ export const filmStrip: Photo[] = [
   more.moBallroomWide,
   more.dalPrayer,
 ];
+
+/** The gallery page until the media team publishes albums: our own footage, grouped by gathering.
+    The first photo is double size, so 5, 9 or 13 photos make full rows. */
+export const galleryGroups: { title: string; photos: Photo[] }[] = [
+  {
+    title: "Marching Orders 2026",
+    photos: [
+      more.moWorshipHall, more.moSax, more.moPraying, more.moChoirLights, more.moKeys, more.moMinistry, more.moSingers,
+      more.moPreacher, more.moHands, more.moDrums, more.moBible, more.moChoirWide, more.moStanding,
+    ],
+  },
+  { title: "Welcome to the USA", photos: [more.arrWelcome, more.arrHug, more.arrFlags, more.mgStage, more.mgPrayer] },
+  { title: "Partners Conference", photos: [photos.prayerMinistry, photos.celebration, photos.listening, photos.worshipNight, photos.stageTeam] },
+  { title: "Dallas & Houston", photos: [more.houChoir, more.dalPrayer, more.houListen, more.houPraying, more.dalHall, more.dalAltar, more.houClap, more.dalPreach, more.houCongregation] },
+  { title: "Across the branches", photos: [photos.bostonPrayer, more.atlWelcome, more.orlStage, more.mnWorship, more.atlGuitar, more.atlHands, more.chadashWorship, more.atlCongregation, more.orlWorship] },
+];

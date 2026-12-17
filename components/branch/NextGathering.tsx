@@ -88,7 +88,7 @@ export function NextGatheringCard({ slug, tone = "night" }: { slug: string; tone
         tone === "night" ? "border-on-night/20 bg-night/45" : "border-line bg-surface"
       }`}
     >
-      <p className={`flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.18em] ${tone === "night" ? "text-gold" : "text-accent-ink"}`}>
+      <p className={`flex items-center gap-2 mono ${tone === "night" ? "text-gold" : "text-accent-ink"}`}>
         <span className={`h-2 w-2 rounded-full bg-accent ${occ?.live ? "live-dot" : ""}`} aria-hidden />
         {occ?.live ? "Happening now" : "Next gathering"}
       </p>
