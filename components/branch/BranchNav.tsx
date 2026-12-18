@@ -39,7 +39,7 @@ export function BranchNav({ items, name, visitHref }: { items: { id: string; lab
               <a
                 href={`#${i.id}`}
                 aria-current={active === i.id ? "true" : undefined}
-                className={`block rounded-full px-3.5 py-1.5 transition-colors ${active === i.id ? "bg-ink text-on-night" : "text-ink/75 hover:bg-ink/5 hover:text-ink"}`}
+                className={`block rounded-full px-3.5 py-1.5 transition-colors ${active === i.id ? "bg-ink text-bg" : "text-ink/75 hover:bg-ink/5 hover:text-ink"}`}
               >
                 {i.label}
               </a>

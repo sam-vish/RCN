@@ -44,7 +44,7 @@ export default async function Inbox({ searchParams }: { searchParams: Promise<{ 
               key={x.key}
               href={`/admin/inbox?t=${x.key}`}
               aria-current={x.key === tab.key ? "page" : undefined}
-              className={`rounded-full border px-4 py-1.5 text-[14px] font-semibold ${x.key === tab.key ? "border-ink bg-ink text-on-night" : "border-line-strong hover:border-ink"}`}
+              className={`rounded-full border px-4 py-1.5 text-[14px] font-semibold ${x.key === tab.key ? "border-ink bg-ink text-bg" : "border-line-strong hover:border-ink"}`}
             >
               {x.label}
             </Link>

@@ -35,8 +35,8 @@ export default async function Home() {
 
   return (
     <>
-      {/* 1 · Hero: the headline alone in the middle column, the same two frames either side of it,
-          and the latest message underneath. On phones: headline, frames, latest message. */}
+      {/* 1 · Hero: the headline alone in the middle column, a small collage of frames either side of
+          it, and the latest message underneath. On phones: headline, frames, latest message. */}
       <section aria-labelledby="hero-h" className="pb-14 pt-[calc(var(--header-h)+28px)] md:pb-16 md:pt-[calc(var(--header-h)+24px)]">
         <div className="wrap">
           <div className="grid grid-cols-2 items-center gap-x-2 gap-y-10 md:grid-cols-[minmax(0,1fr)_minmax(0,5.2fr)_minmax(0,1fr)] md:gap-x-6 lg:gap-x-8">
@@ -56,8 +56,8 @@ export default async function Home() {
                 <OtherBranches className="mono-link">Other branches</OtherBranches>
               </div>
             </div>
-            <HeroImages photos={heroPhotos.left} className="md:col-start-1 md:row-start-1" />
-            <HeroImages photos={heroPhotos.right} className="md:col-start-3 md:row-start-1" />
+            <HeroImages photos={heroPhotos.left} side="left" className="md:col-start-1 md:row-start-1" />
+            <HeroImages photos={heroPhotos.right} side="right" className="md:col-start-3 md:row-start-1" />
           </div>
 
           {latest && <LatestMessage id={latest.id} title={latest.title} className="mx-auto mt-10 max-w-xl md:mt-8" />}

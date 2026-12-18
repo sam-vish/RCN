@@ -102,7 +102,7 @@ export function VisitForm({ branch, options, tone = "light" }: { branch: string;
                 </label>
               ))}
             </div>
-            {state.fieldErrors?.gathering && <p className="mt-2 text-[13px] text-[#b42318]">{state.fieldErrors.gathering}</p>}
+            {state.fieldErrors?.gathering && <p className="mt-2 text-[13px] text-error">{state.fieldErrors.gathering}</p>}
           </fieldset>
 
           <fieldset>
@@ -153,7 +153,7 @@ export function VisitForm({ branch, options, tone = "light" }: { branch: string;
 }
 
 function Step({ n }: { n: number }) {
-  return <span className="grid h-7 w-7 place-items-center rounded-full bg-ink text-[13px] font-bold text-on-night">{n}</span>;
+  return <span className="grid h-7 w-7 place-items-center rounded-full bg-ink text-[13px] font-bold text-bg">{n}</span>;
 }
 
 export function EventRegistrationForm({ event, tone = "light" }: { event: string; tone?: Tone }) {

@@ -69,7 +69,7 @@ export function FormShell({
       )}
 
       {state.status === "error" && (
-        <div ref={statusRef} tabIndex={-1} role="alert" className={`mt-5 text-[15px] ${tone === "night" ? "text-[#ffb59c]" : "text-[#b42318]"}`}>
+        <div ref={statusRef} tabIndex={-1} role="alert" className={`mt-5 text-[15px] ${tone === "night" ? "text-[#ffb59c]" : "text-error"}`}>
           {state.message}
         </div>
       )}
@@ -138,7 +138,7 @@ export function Field({
     required,
     "aria-invalid": err ? true : undefined,
     "aria-describedby": describedBy,
-    className: `${inputCls[tone]} ${err ? "border-[#b42318]" : ""}`,
+    className: `${inputCls[tone]} ${err ? "border-error" : ""}`,
   };
   return (
     <div className={className}>
@@ -171,7 +171,7 @@ export function Field({
         </p>
       )}
       {err && (
-        <p id={`${id}-err`} className={`mt-1.5 text-[13px] ${tone === "night" ? "text-[#ffb59c]" : "text-[#b42318]"}`}>
+        <p id={`${id}-err`} className={`mt-1.5 text-[13px] ${tone === "night" ? "text-[#ffb59c]" : "text-error"}`}>
           {err}
         </p>
       )}
@@ -209,7 +209,7 @@ export function Check({
           {label}
         </label>
       </div>
-      {err && <p className={`mt-1.5 pl-8 text-[13px] ${tone === "night" ? "text-[#ffb59c]" : "text-[#b42318]"}`}>{err}</p>}
+      {err && <p className={`mt-1.5 pl-8 text-[13px] ${tone === "night" ? "text-[#ffb59c]" : "text-error"}`}>{err}</p>}
     </div>
   );
 }

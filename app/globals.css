@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* dark: variants follow the .dark class on <html> (set by components/layout/ThemeToggle.tsx). */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /*
   RCN North America — V2 "editorial" design tokens.
   Paper-white page, black-and-white photography, heavy uppercase Sora, mono labels in
@@ -28,7 +31,26 @@
   --branch: var(--accent-btn);
   --gutter: clamp(16px, 4vw, 56px);
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --error: #b42318;
   color-scheme: light;
+}
+
+/* Dark mode: the same roles, re-mapped. "Night" sections stay a step darker than the page, so they
+   still read as their own bands; orange text is lifted so small text keeps AA contrast. */
+.dark {
+  --bg: #141210;
+  --surface: #1d1a17;
+  --surface-alt: #282420;
+  --ink: #f1ece4;
+  --ink-muted: #a99e91;
+  --accent-deep: #f08a4b;
+  --accent-ink: #f08a4b;
+  --night: #0b0a09;
+  --night-2: #1a1613;
+  --line: rgba(241, 236, 228, 0.12);
+  --line-strong: rgba(241, 236, 228, 0.22);
+  --error: #ff8f7a;
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -50,6 +72,7 @@
   --color-branch: var(--branch);
   --color-navy: var(--navy);
   --color-flame: var(--flame);
+  --color-error: var(--error);
   --font-display: var(--font-display-face), "Sora", ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-text-face), "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-mono-face), "Fragment Mono", ui-monospace, monospace;
@@ -296,3 +319,10 @@ body {
 /* ScrubText: each word's opacity follows scroll progress (finishes around the middle of the screen). */
 .scrub-word { opacity: clamp(0.13, calc(var(--p, 1) * var(--n) * 2.2 - var(--i) - var(--n) * 0.35), 1); transition: opacity 120ms linear; }
 @media (prefers-reduced-motion: reduce) { .scrub-word { opacity: 1; } }
+
+/* Dark mode: MapLibre's light street map, inverted to match (markers are HTML, so they keep their colours). */
+.dark .maplibregl-canvas { filter: invert(0.92) hue-rotate(180deg) brightness(0.95); }
+
+/* A branch's own colour as text: as-is on light; lifted toward white in dark mode so it stays readable. */
+.branch-accent { --branch-ink: var(--branch); }
+.dark .branch-accent { --branch-ink: color-mix(in oklab, var(--branch) 55%, white); }

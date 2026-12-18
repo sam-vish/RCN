@@ -147,7 +147,7 @@ export default async function OnlinePage() {
             {channels.map((c) => (
               <li key={c.name}>
                 <a href={c.href} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-5 border border-ink/15 bg-surface p-6 transition-colors hover:border-accent">
-                  <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-ink text-on-night transition-colors group-hover:bg-accent">
+                  <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-ink text-bg transition-colors group-hover:bg-accent">
                     <Icon name={c.icon} className="h-6 w-6" />
                   </span>
                   <span>

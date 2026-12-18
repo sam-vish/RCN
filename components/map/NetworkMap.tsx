@@ -37,8 +37,21 @@ export function NetworkMap({
   };
   return (
     <div className={`relative ${className}`}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={`/images/map/na-${night ? "night" : "light"}.svg`} alt="" aria-hidden width={map.width} height={map.height} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full" />
+      {/* The light map switches to the night drawing in dark mode. */}
+      {(night ? ["night"] : ["light", "night"]).map((v) => (
+        // eslint-disable-next-line @next/next/no-img-element -- static SVG backdrop
+        <img
+          key={v}
+          src={`/images/map/na-${v}.svg`}
+          alt=""
+          aria-hidden
+          width={map.width}
+          height={map.height}
+          loading="lazy"
+          decoding="async"
+          className={`absolute inset-0 h-full w-full ${night ? "" : v === "light" ? "dark:hidden" : "hidden dark:block"}`}
+        />
+      ))}
     <svg viewBox={`0 0 ${map.width} ${map.height}`} className="map-reveal relative h-auto w-full" role="group" aria-label="Map of RCN branches across North America">
       <defs>
         <radialGradient id="glow">
@@ -86,7 +99,7 @@ export function NetworkMap({
               <circle cx={p.x} cy={p.y} r={on ? 40 : 22} fill="url(#glow)" opacity={on ? 0.95 : 0.65} style={{ transition: "r 500ms" }} />
               {on && <circle cx={p.x} cy={p.y} r="13" fill="none" stroke="#df6526" strokeWidth="1.5" />}
               <circle cx={p.x} cy={p.y} r="5" fill="#df6526" className="pin-pulse" style={{ ["--d" as string]: `${(i % 5) * 450}ms` }} />
-              <circle cx={p.x} cy={p.y} r={isHq ? 6.5 : 4.5} fill={isHq ? "#ffd2b0" : "#ff9a5c"} stroke={night ? "#14110f" : "#f5f3ee"} strokeWidth="1.5" className="transition-[r] duration-200 group-hover:[r:8] group-focus-visible:[r:8]" />
+              <circle cx={p.x} cy={p.y} r={isHq ? 6.5 : 4.5} fill={isHq ? "#ffd2b0" : "#ff9a5c"} stroke={night ? "#14110f" : "var(--bg)"} strokeWidth="1.5" className="transition-[r] duration-200 group-hover:[r:8] group-focus-visible:[r:8]" />
               {labels && (
                 <text
                   x={p.x + dx}

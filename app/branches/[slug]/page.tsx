@@ -52,7 +52,7 @@ export default async function BranchPage({ params }: { params: Promise<{ slug: s
   const branchEvents = events.filter((e) => e.branch === b.slug);
   const nearby = nearbyBranches(b, 3);
   const expect = ext.whatToExpect ?? defaultWhatToExpect;
-  const accentStyle = ext.accent ? { ["--branch" as string]: ext.accent, ["--branch-ink" as string]: ext.accent } : {};
+  const accentStyle = ext.accent ? { ["--branch" as string]: ext.accent } : {};
   const sig = ext.signature;
 
   const nav = [
@@ -69,7 +69,7 @@ export default async function BranchPage({ params }: { params: Promise<{ slug: s
   ].filter(Boolean) as { id: string; label: string }[];
 
   return (
-    <div style={accentStyle}>
+    <div style={accentStyle} className={ext.accent ? "branch-accent" : undefined}>
       <JsonLd data={branchJsonLd(b)} />
 
       {/* 1 · Hero */}
@@ -348,7 +348,7 @@ export default async function BranchPage({ params }: { params: Promise<{ slug: s
         <BranchSection id="family" eyebrow="Family & serving" title="There's room for everyone" tone="alt">
           <div className="grid gap-6 lg:grid-cols-[1fr_1.3fr]">
             {ext.kids && (
-              <div className="reveal relative overflow-hidden rounded-3xl bg-ink p-8 text-on-night">
+              <div className="reveal relative overflow-hidden rounded-3xl bg-night p-8 text-on-night">
                 <div aria-hidden className="absolute -right-16 -top-16 h-56 w-56 rounded-full opacity-40 blur-2xl" style={{ background: "var(--branch)" }} />
                 <p className="relative text-[13px] font-bold uppercase tracking-[0.18em] text-gold">Kids</p>
                 <p className="display relative mt-3 text-[36px] leading-none">{ext.kids.title}</p>

@@ -2,16 +2,27 @@ import Image from "next/image";
 import type { HeroPhoto } from "@/content/photos";
 
 /**
- * One side of the hero: two equal 3:4 frames, stacked beside the headline on tablet and desktop,
- * side by side under it on phones. Both sides use this same component, so they always mirror each
- * other. The frames never move or overlap the text, and their size is fixed before the image
- * loads (no layout shift). Which photos show is set in content/photos.ts → heroPhotos.
+ * One side of the hero. Phones: the photos sit side by side under the headline. Tablet and up:
+ * a small collage beside the headline, one large frame and one smaller one at staggered heights.
+ * The right side is the left turned half a turn (large top-left ↔ large bottom-right), so the two
+ * sides stay equal in weight. Frames stay inside their own column, never over the headline, and
+ * every frame is 3:4 with its size fixed before the image loads (no layout shift).
+ * Which photos show is set in content/photos.ts → heroPhotos.
  */
-export function HeroImages({ photos, className = "" }: { photos: readonly HeroPhoto[]; className?: string }) {
+const layout = {
+  // [first frame, second frame]
+  left: ["md:w-full", "md:w-[68%] md:self-end"],
+  right: ["md:w-[68%] md:self-start", "md:w-full"],
+} as const;
+
+export function HeroImages({ photos, side, className = "" }: { photos: readonly HeroPhoto[]; side: "left" | "right"; className?: string }) {
   return (
-    <div aria-hidden className={`grid grid-cols-2 gap-2 md:grid-cols-1 md:gap-4 lg:gap-5 ${className}`}>
-      {photos.map((p, i) => (
-        <div key={p.src} className="tile-in overflow-hidden rounded-[4px]" style={{ ["--d" as string]: `${150 + i * 150}ms` }}>
+    <div
+      aria-hidden
+      className={`grid grid-cols-2 gap-2 md:flex md:flex-col md:gap-4 lg:gap-5 ${side === "left" ? "md:-translate-y-[7%]" : "md:translate-y-[7%]"} ${className}`}
+    >
+      {photos.slice(0, 2).map((p, i) => (
+        <div key={p.src} className={`tile-in overflow-hidden rounded-[4px] ${layout[side][i]}`} style={{ ["--d" as string]: `${150 + (side === "left" ? i : 2 + i) * 150}ms` }}>
           <Image
             src={p.src}
             alt=""

@@ -49,7 +49,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
                 <Link
                   href={`/admin?branch=${b.slug}`}
                   aria-current={b.slug === current.slug ? "page" : undefined}
-                  className={`block rounded-xl px-4 py-2.5 text-[15px] font-semibold ${b.slug === current.slug ? "bg-ink text-on-night" : "hover:bg-surface-alt"}`}
+                  className={`block rounded-xl px-4 py-2.5 text-[15px] font-semibold ${b.slug === current.slug ? "bg-ink text-bg" : "hover:bg-surface-alt"}`}
                 >
                   {b.shortName}
                 </Link>

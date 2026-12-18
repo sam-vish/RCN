@@ -17,27 +17,38 @@ export function RcnLogo({
   priority,
 }: {
   variant?: "horizontal" | "stacked";
-  /** ink = full colour for light backgrounds; night = reversed (white) for dark ones. */
+  /** ink = full colour, switching to reversed in dark mode; night = always reversed (white), for dark sections. */
   tone?: "ink" | "night";
   className?: string;
   priority?: boolean;
 }) {
   const { w, h } = LOGO[variant];
-  return (
+  const img = (file: "color" | "reversed", cls: string) => (
     <img
-      src={`/brand/rcn-na-${variant}-${tone === "night" ? "reversed" : "color"}.svg`}
+      src={`/brand/rcn-na-${variant}-${file}.svg`}
       alt="Remnant Christian Network North America"
       width={w}
       height={h}
       fetchPriority={priority ? "high" : undefined}
-      className={`w-auto ${className}`}
+      className={`w-auto ${cls} ${className}`}
     />
+  );
+  if (tone === "night") return img("reversed", "");
+  // Full colour in light mode; the reversed (white) version in dark mode.
+  return (
+    <>
+      {img("color", "dark:hidden")}
+      {img("reversed", "hidden dark:inline")}
+    </>
   );
 }
 
 /** The flame-and-people mark on its own (full colour, or reversed for dark backgrounds). */
 export function RcnMark({ tone = "ink", className = "h-12 w-auto" }: { tone?: "ink" | "night"; className?: string }) {
-  return <img src={`/brand/rcn-na-mark-${tone === "night" ? "reversed" : "color"}.svg`} alt="" aria-hidden width={379} height={978} className={className} />;
+  const img = (file: "color" | "reversed", cls = "") => (
+    <img src={`/brand/rcn-na-mark-${file}.svg`} alt="" aria-hidden width={379} height={978} className={`${cls} ${className}`} />
+  );
+  return tone === "night" ? img("reversed") : <>{img("color", "dark:hidden")}{img("reversed", "hidden dark:inline")}</>;
 }
 
 /**

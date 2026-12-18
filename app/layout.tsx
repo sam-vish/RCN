@@ -9,6 +9,7 @@ import { JsonLd } from "@/components/layout/JsonLd";
 import { VideoModalProvider } from "@/components/motion/VideoModal";
 import { RevealObserver } from "@/components/motion/Reveal";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
+import { THEME_SCRIPT } from "@/components/layout/ThemeToggle";
 import { SITE_URL, site } from "@/content/site";
 import { orgJsonLd, websiteJsonLd } from "@/lib/seo";
 
@@ -57,16 +58,20 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f5f3ee",
-  colorScheme: "light",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f5f3ee" },
+    { media: "(prefers-color-scheme: dark)", color: "#141210" },
+  ],
+  colorScheme: "light dark",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${display.variable} ${text.variable} ${mono.variable}`} suppressHydrationWarning>
       <body>
-        {/* Reveal animations only when JS runs; without it, everything is simply visible. */}
-        <Script id="js-class" strategy="beforeInteractive">{`document.documentElement.classList.add('js')`}</Script>
+        {/* Before first paint: mark JS (reveal animations run only with it; without it everything is
+            simply visible) and apply the saved or system light/dark theme, so nothing flashes. */}
+        <Script id="js-class" strategy="beforeInteractive">{THEME_SCRIPT}</Script>
         <JsonLd data={[orgJsonLd, websiteJsonLd]} />
         <VideoModalProvider>
           <Header />

@@ -12,6 +12,17 @@ cp .env.example .env.local   # optional for local dev
 npm run dev                  # http://localhost:3000
 ```
 
+## V5 (branch `v5`) — dark mode and hero collage
+
+- **Dark mode:** the sun/moon button next to the menu (and inside the menu). With no choice saved,
+  the site follows the visitor's system setting; a choice is remembered (`localStorage.theme`).
+  The theme is set before the first paint (`THEME_SCRIPT` in `components/layout/ThemeToggle.tsx`),
+  so nothing flashes. Colours are the same tokens re-mapped under `.dark` in `app/globals.css`;
+  use the `dark:` variant for one-off tweaks. "Night" bands stay dark in both modes.
+- **Hero collage (tablet and up):** each side has one large and one smaller frame at staggered
+  heights; the right side mirrors the left turned half a turn, so both sides weigh the same.
+  Phones are unchanged.
+
 ## V4 (branch `v4`) — home page clarity pass
 
 Built on V2 from the round 1 feedback (14 Dec 2026). Where this differs from the V2 notes below,

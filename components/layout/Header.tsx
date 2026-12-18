@@ -8,6 +8,7 @@ import { RcnLogo } from "./Brand";
 import { Icon } from "@/components/ui";
 import { BranchFinder } from "@/components/map/BranchFinder";
 import { OtherBranches } from "./OtherBranches";
+import { ThemeToggle } from "./ThemeToggle";
 
 /** Routes whose header sits over dark footage (V2 home and About open on paper-white). */
 function overDark(path: string) {
@@ -84,7 +85,7 @@ export function Header() {
 
   return (
     <>
-      <a href="#main" className="sr-only z-[60] rounded bg-ink px-4 py-2 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
+      <a href="#main" className="sr-only z-[60] rounded bg-ink px-4 py-2 text-bg focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
         Skip to content
       </a>
       <header
@@ -97,10 +98,12 @@ export function Header() {
           <Link href="/" className="shrink-0">
             <RcnLogo variant="stacked" tone={dark ? "night" : "ink"} priority className="h-[50px] md:h-[58px]" />
           </Link>
+          <div className="-mr-2 flex items-center gap-1">
+          <ThemeToggle />
           <button
             ref={burger}
             type="button"
-            className="-mr-2 grid h-12 w-12 place-items-center"
+            className="grid h-12 w-12 place-items-center"
             aria-expanded={menu}
             aria-controls="site-menu"
             aria-label="Open menu"
@@ -108,6 +111,7 @@ export function Header() {
           >
             <Burger open={false} />
           </button>
+          </div>
         </div>
       </header>
 
@@ -129,9 +133,12 @@ export function Header() {
               <Link href="/" onClick={() => setMenu(false)} className="shrink-0">
                 <RcnLogo variant="stacked" tone="night" className="h-[50px] md:h-[58px]" />
               </Link>
-              <button ref={closer} type="button" className="-mr-2 grid h-12 w-12 place-items-center" aria-label="Close menu" onClick={() => setMenu(false)}>
-                <Burger open />
-              </button>
+              <div className="-mr-2 flex items-center gap-1">
+                <ThemeToggle />
+                <button ref={closer} type="button" className="grid h-12 w-12 place-items-center" aria-label="Close menu" onClick={() => setMenu(false)}>
+                  <Burger open />
+                </button>
+              </div>
             </div>
 
             <nav aria-label="Primary" className="wrap flex flex-1 flex-col justify-center py-8">
@@ -214,7 +221,7 @@ export function Header() {
           onClick={() => {
             finder.current?.showModal();
           }}
-          className="fixed bottom-4 left-1/2 z-40 inline-flex h-12 -translate-x-1/2 items-center gap-2 rounded-full bg-ink px-5 text-[15px] font-semibold text-on-night shadow-[0_12px_30px_-10px_rgba(0,0,0,0.6)] md:hidden"
+          className="fixed bottom-4 left-1/2 z-40 inline-flex h-12 -translate-x-1/2 items-center gap-2 rounded-full bg-ink px-5 text-[15px] font-semibold text-bg shadow-[0_12px_30px_-10px_rgba(0,0,0,0.6)] md:hidden"
         >
           <Icon name="pin" className="h-4 w-4 text-accent" />
           Find a branch
